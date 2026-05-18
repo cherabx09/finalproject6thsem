@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel – The Status Residency</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root {
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --transition: 0.3s ease;
+}
+[data-theme="dark"] {
+  --bg: #020c1b;
+  --bg2: #071222;
+  --sidebar-bg: #041020;
+  --card: rgba(7,28,55,0.8);
+  --border: rgba(0,210,255,0.12);
+  --accent: #00d4ff;
+  --accent2: #0af0c0;
+  --gold: #c9a84c;
+  --text: #e8f4fd;
+  --text2: #8bb8d4;
+  --text3: #4a7a9b;
+  --glow: 0 0 20px rgba(0,212,255,0.2);
+  --shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+[data-theme="light"] {
+  --bg: #f0f7ff;
+  --bg2: #fff;
+  --sidebar-bg: #e4f0fa;
+  --card: rgba(255,255,255,0.9);
+  --border: rgba(0,150,200,0.2);
+  --accent: #0088bb;
+  --accent2: #00b89c;
+  --gold: #b8912a;
+  --text: #0a1628;
+  --text2: #2a5070;
+  --text3: #5a7f9a;
+  --glow: 0 0 20px rgba(0,136,187,0.15);
+  --shadow: 0 10px 30px rgba(0,100,160,0.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { overflow-x: hidden; }
+body { font-family: var(--font-body); background: var(--bg); color: var(--text); display: flex; min-height: 100vh; overflow-x: hidden; }
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px; min-height: 100vh;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  position: fixed; top: 0; left: 0; z-index: 100;
+  display: flex; flex-direction: column;
+  transition: transform var(--transition);
+}
+.sidebar-brand {
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--accent); letter-spacing: 0.05em;
+}
+.sidebar-brand-sub {
+  font-size: 0.65rem; letter-spacing: 0.2em;
+  color: var(--text3); text-transform: uppercase;
+}
+.sidebar-nav { flex: 1; padding: 1rem 0; overflow-y: auto; }
+.sidebar-section {
+  font-size: 0.6rem; font-weight: 700;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--text3); padding: 0.8rem 1.5rem 0.3rem;
+}
+.sidebar-link {
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.65rem 1.5rem;
+  color: var(--text2); font-size: 0.85rem; font-weight: 500;
+  text-decoration: none; transition: all 0.2s;
+  border-left: 2px solid transparent;
+  position: relative;
+}
+.sidebar-link:hover, .sidebar-link.active {
+  color: var(--accent);
+  background: rgba(0,212,255,0.05);
+  border-left-color: var(--accent);
+}
+.sidebar-link i { width: 18px; text-align: center; font-size: 0.9rem; }
+.sidebar-link .badge {
+  margin-left: auto;
+  background: var(--accent);
+  color: #020c1b;
+  font-size: 0.65rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 50px;
+  font-weight: 700;
+}
+.sidebar-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem; color: var(--text3);
+}
+.sidebar-footer a { color: var(--accent); text-decoration: none; }
+
+/* MAIN AREA */
+.main-wrap { margin-left: 260px; flex: 1; display: flex; flex-direction: column; }
+
+/* TOPBAR */
+.topbar {
+  height: 64px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem;
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(20px);
+}
+.topbar-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
+.topbar-right { display: flex; align-items: center; gap: 1.2rem; }
+.theme-btn {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--accent); font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.3s;
+}
+.theme-btn:hover { background: var(--accent); color: #020c1b; }
+.notif-btn {
+  position: relative;
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text2); font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.3s;
+}
+.notif-dot {
+  position: absolute; top: 4px; right: 4px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+.admin-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  color: #020c1b; font-weight: 700; font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* PAGE */
+.page-content { padding: 2rem; flex: 1; }
+
+/* STAT CARDS */
+.stat-cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.2rem; margin-bottom: 2rem; }
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  position: relative; overflow: hidden;
+  transition: all 0.3s;
+  backdrop-filter: blur(20px);
+}
+.stat-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+  transform: translateY(-3px);
+}
+.stat-card::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  opacity: 0.05;
+  transform: translate(30%, -30%);
+}
+.stat-label {
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--text3); margin-bottom: 0.5rem;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem; font-weight: 700;
+  color: var(--text); line-height: 1;
+}
+.stat-change {
+  font-size: 0.75rem; margin-top: 0.5rem;
+  display: flex; align-items: center; gap: 0.3rem;
+}
+.stat-change.up { color: var(--accent2); }
+.stat-change.down { color: #ff5555; }
+.stat-icon {
+  position: absolute; bottom: 1rem; right: 1rem;
+  font-size: 2rem; color: var(--accent); opacity: 0.15;
+}
+
+/* CHART CARD */
+.chart-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  backdrop-filter: blur(20px);
+}
+.chart-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem; font-weight: 600;
+  margin-bottom: 1.2rem; color: var(--text);
+}
+
+/* TABLE */
+.admin-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.85rem;
+  min-width: 760px;
+}
+.admin-table th {
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text3); padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+}
+.admin-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(0,210,255,0.06);
+  color: var(--text2); vertical-align: middle;
+}
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: rgba(0,212,255,0.03); color: var(--text); }
+.admin-table td .name { color: var(--text); font-weight: 500; }
+.admin-table td .phone { color: var(--accent); }
+
+/* STATUS BADGES */
+.status-badge {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.status-new      { background: rgba(0,212,255,0.12); color: var(--accent); }
+.status-contacted{ background: rgba(201,168,76,0.12); color: var(--gold); }
+.status-visited  { background: rgba(10,240,192,0.12); color: var(--accent2); }
+.status-booked   { background: rgba(0,180,100,0.15); color: #00d47a; }
+.status-closed   { background: rgba(100,100,100,0.12); color: var(--text3); }
+.status-lost     { background: rgba(255,60,60,0.12); color: #ff5555; }
+
+/* ADMIN BUTTONS */
+.btn-adm {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none;
+  background: transparent;
+}
+.btn-adm-primary { background: linear-gradient(135deg,var(--accent),var(--accent2)); color: #020c1b; border-color: transparent; }
+.btn-adm-primary:hover { box-shadow: 0 5px 20px rgba(0,212,255,0.35); transform: translateY(-1px); }
+.btn-adm-outline { color: var(--accent); border-color: var(--accent); }
+.btn-adm-outline:hover { background: rgba(0,212,255,0.08); }
+.btn-adm-danger { color: #ff5555; border-color: rgba(255,85,85,0.3); }
+.btn-adm-danger:hover { background: rgba(255,85,85,0.08); }
+
+/* FORM */
+.form-group { margin-bottom: 1.2rem; }
+.form-label-adm {
+  display: block; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text3); margin-bottom: 0.4rem;
+}
+.form-ctrl {
+  width: 100%;
+  background: rgba(0,212,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.7rem 1rem;
+  font-family: var(--font-body); font-size: 0.88rem;
+  transition: all 0.3s;
+}
+.form-ctrl:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+}
+.form-ctrl::placeholder { color: var(--text3); }
+select.form-ctrl option { background: var(--bg2); }
+
+/* SIDEBAR MOBILE */
+.sidebar-toggle {
+  display: none;
+  background: none; border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.4rem 0.6rem;
+  color: var(--accent); font-size: 1rem; cursor: pointer;
+}
+
+/* ALERTS */
+.alert-adm {
+  padding: 0.85rem 1.2rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  border: 1px solid;
+  display: flex; align-items: center; gap: 0.7rem;
+}
+.alert-success { background: rgba(10,240,192,0.07); border-color: var(--accent2); color: var(--accent2); }
+.alert-error   { background: rgba(255,85,85,0.07); border-color: #ff5555; color: #ff5555; }
+
+/* QUICK ACTIONS */
+.quick-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.chart-card { overflow-x: auto; }
+img, svg, video, canvas { max-width: 100%; height: auto; }
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-wrap { margin-left: 0; }
+  .sidebar-toggle { display: flex; }
+  .stat-cards { grid-template-columns: repeat(2,1fr); }
+  .topbar { gap: 0.75rem; }
+  .topbar-title h1 { font-size: 1.2rem; }
+}
+@media (max-width: 576px) {
+  .stat-cards { grid-template-columns: 1fr 1fr; }
+  .page-content { padding: 1rem; }
+  .quick-actions, .topbar-actions { width: 100%; }
+  .btn-adm { width: 100%; justify-content: center; }
+  .stat-card { padding: 1rem; }
+  .chart-card { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="sidebar-brand-name">STATUS RESIDENCY</div>
+    <div class="sidebar-brand-sub">Admin Panel · Jai Maa Company</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section">Main</div>
+    <a href="#dashboard" class="sidebar-link active" onclick="showPage('dashboard',this)">
+      <i class="fas fa-tachometer-alt"></i> Dashboard
+    </a>
+    <a href="#inquiries" class="sidebar-link" onclick="showPage('inquiries',this)">
+      <i class="fas fa-inbox"></i> Inquiries
+      <span class="badge" id="new-count">3</span>
+    </a>
+
+    <div class="sidebar-section">CMS</div>
+    <a href="#properties" class="sidebar-link" onclick="showPage('properties',this)">
+      <i class="fas fa-building"></i> Properties
+    </a>
+    <a href="#sliders" class="sidebar-link" onclick="showPage('sliders',this)">
+      <i class="fas fa-images"></i> Sliders
+    </a>
+    <a href="#amenities-cms" class="sidebar-link" onclick="showPage('amenities-cms',this)">
+      <i class="fas fa-star"></i> Amenities
+    </a>
+    <a href="#testimonials-cms" class="sidebar-link" onclick="showPage('testimonials-cms',this)">
+      <i class="fas fa-quote-left"></i> Testimonials
+    </a>
+    <a href="#gallery-cms" class="sidebar-link" onclick="showPage('gallery-cms',this)">
+      <i class="fas fa-photo-video"></i> Gallery
+    </a>
+    <a href="#blogs-cms" class="sidebar-link" onclick="showPage('blogs-cms',this)">
+      <i class="fas fa-newspaper"></i> Blogs
+    </a>
+    <a href="#faq-cms" class="sidebar-link" onclick="showPage('faq-cms',this)">
+      <i class="fas fa-question-circle"></i> FAQs
+    </a>
+    <a href="#pricing-cms" class="sidebar-link" onclick="showPage('pricing-cms',this)">
+      <i class="fas fa-tags"></i> Pricing
+    </a>
+
+    <div class="sidebar-section">System</div>
+    <a href="#media" class="sidebar-link" onclick="showPage('media',this)">
+      <i class="fas fa-folder-open"></i> Media Manager
+    </a>
+    <a href="#settings-page" class="sidebar-link" onclick="showPage('settings-page',this)">
+      <i class="fas fa-cog"></i> Settings
+    </a>
+    <a href="#seo-page" class="sidebar-link" onclick="showPage('seo-page',this)">
+      <i class="fas fa-search"></i> SEO Manager
+    </a>
+    <a href="#users-page" class="sidebar-link" onclick="showPage('users-page',this)">
+      <i class="fas fa-users"></i> Admin Users
+    </a>
+    <a href="#logs" class="sidebar-link" onclick="showPage('logs',this)">
+      <i class="fas fa-list-alt"></i> Activity Logs
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    Logged in as <strong>Super Admin</strong><br>
+    <a href="index.php?page=home">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+  </div>
+</aside>
+
+<!-- MAIN WRAP -->
+<div class="main-wrap">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:1rem">
+      <button class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="topbar-title" id="page-heading">Dashboard</div>
+    </div>
+    <div class="topbar-right">
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle Theme">
+        <i class="fas fa-moon" id="theme-icon"></i>
+      </button>
+      <div class="notif-btn">
+        <i class="fas fa-bell"></i>
+        <div class="notif-dot"></div>
+      </div>
+      <div class="admin-avatar" title="Super Admin">SA</div>
+    </div>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <main class="page-content">
+
+    <!-- ══════════════════════════════════════
+         DASHBOARD PAGE
+    ══════════════════════════════════════ -->
+    <div id="page-dashboard" class="admin-page">
+      <div class="quick-actions">
+        <button class="btn-adm btn-adm-primary" onclick="showPage('inquiries')">
+          <i class="fas fa-inbox"></i> View Inquiries
+        </button>
+        <button class="btn-adm btn-adm-outline" onclick="showPage('properties')">
+          <i class="fas fa-plus"></i> Add Property
+        </button>
+        <a href="#" class="btn-adm btn-adm-outline">
+          <i class="fas fa-file-csv"></i> Export CSV
+        </a>
+        <a href="/" target="_blank" class="btn-adm btn-adm-outline">
+          <i class="fas fa-external-link-alt"></i> View Website
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-label">Total Inquiries</div>
+          <div class="stat-num">248</div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> +12% this month</div>
+          <div class="stat-icon"><i class="fas fa-inbox"></i></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">New (Unread)</div>
+          <div class="stat-num" style="color:var(--accent)">3</div>
+          <div class="stat-change up"><i class="fas fa-circle" style="font-size:0.5rem"></i> Today</div>
+          <div class="stat-icon"><i class="fas fa-bell"></i></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Units Booked</div>
+          <div class="stat-num" style="color:var(--accent2)">47</div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> +3 this week</div>
+          <div class="stat-icon"><i class="fas fa-home"></i></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Site Visits</div>
+          <div class="stat-num" style="color:var(--gold)">89</div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> +18% month</div>
+          <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.2rem;margin-bottom:2rem" class="chart-row">
+        <div class="chart-card">
+          <div class="chart-title">Inquiry Trends – Last 30 Days</div>
+          <canvas id="inquiryChart" height="80"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Lead Status Distribution</div>
+          <canvas id="statusChart" height="160"></canvas>
+        </div>
+      </div>
+
+      <!-- Recent Inquiries Table -->
+      <div class="chart-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem">
+          <div class="chart-title" style="margin:0">Recent Inquiries</div>
+          <button class="btn-adm btn-adm-outline" onclick="showPage('inquiries',null)">View All</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>#</th><th>Name</th><th>Phone</th><th>Unit Type</th>
+                <th>Visit Date</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#248</td>
+                <td><span class="name">Rahul Kumar</span></td>
+                <td><span class="phone">9876543210</span></td>
+                <td>Premium SOHO</td>
+                <td>15 Jun 2025</td>
+                <td><span class="status-badge status-visited">Visited</span></td>
+                <td><button class="btn-adm btn-adm-outline" style="font-size:0.7rem;padding:0.3rem 0.7rem">View</button></td>
+              </tr>
+              <tr>
+                <td>#247</td>
+                <td><span class="name">Priya Sharma</span></td>
+                <td><span class="phone">9812345678</span></td>
+                <td>Studio SOHO</td>
+                <td>20 Jun 2025</td>
+                <td><span class="status-badge status-interested" style="background:rgba(201,168,76,0.12);color:var(--gold)">Interested</span></td>
+                <td><button class="btn-adm btn-adm-outline" style="font-size:0.7rem;padding:0.3rem 0.7rem">View</button></td>
+              </tr>
+              <tr>
+                <td>#246</td>
+                <td><span class="name">Amit Gupta</span></td>
+                <td><span class="phone">9988776655</span></td>
+                <td>Penthouse SOHO</td>
+                <td>1 Jul 2025</td>
+                <td><span class="status-badge status-booked">Booked</span></td>
+                <td><button class="btn-adm btn-adm-outline" style="font-size:0.7rem;padding:0.3rem 0.7rem">View</button></td>
+              </tr>
+              <tr>
+                <td>#245</td>
+                <td><span class="name">Neha Singh</span></td>
+                <td><span class="phone">9911223344</span></td>
+                <td>Premium SOHO</td>
+                <td>5 Jul 2025</td>
+                <td><span class="status-badge status-new">New</span></td>
+                <td><button class="btn-adm btn-adm-primary" style="font-size:0.7rem;padding:0.3rem 0.7rem">Reply</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         INQUIRIES PAGE
+    ══════════════════════════════════════ -->
+    <div id="page-inquiries" class="admin-page" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          <button class="btn-adm btn-adm-outline filter-btn active" data-filter="all">All</button>
+          <button class="btn-adm btn-adm-outline filter-btn" data-filter="new">New</button>
+          <button class="btn-adm btn-adm-outline filter-btn" data-filter="contacted">Contacted</button>
+          <button class="btn-adm btn-adm-outline filter-btn" data-filter="visited">Visited</button>
+          <button class="btn-adm btn-adm-outline filter-btn" data-filter="booked">Booked</button>
+        </div>
+        <div style="display:flex;gap:0.8rem">
+          <input class="form-ctrl" placeholder="Search name/phone..." style="width:200px;padding:0.45rem 0.8rem;font-size:0.82rem" id="inq-search">
+          <button class="btn-adm btn-adm-primary"><i class="fas fa-file-csv"></i> Export CSV</button>
+        </div>
+      </div>
+      <div class="chart-card" style="overflow-x:auto">
+        <table class="admin-table" id="inq-table">
+          <thead>
+            <tr><th>#</th><th>Name</th><th>Phone</th><th>Email</th><th>Unit</th><th>Budget</th><th>Visit Date</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="inq-body">
+            <!-- Rows rendered by JS below -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         PROPERTIES CMS
+    ══════════════════════════════════════ -->
+    <div id="page-properties" class="admin-page" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+        <div class="chart-title" style="margin:0">Manage Properties</div>
+        <button class="btn-adm btn-adm-primary" onclick="openModal('add-property-modal')">
+          <i class="fas fa-plus"></i> Add Property
+        </button>
+      </div>
+      <div class="chart-card" style="overflow-x:auto">
+        <table class="admin-table">
+          <thead><tr><th>#</th><th>Title</th><th>Tower</th><th>Area</th><th>Price</th><th>Status</th><th>Featured</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>1</td><td><span class="name">The Azure Suite</span></td><td>Tower A</td>
+              <td>550 sq.ft</td><td style="color:var(--accent)">₹34 Lac</td>
+              <td><span class="status-badge status-visited">Available</span></td>
+              <td><i class="fas fa-star" style="color:var(--gold)"></i></td>
+              <td style="display:flex;gap:0.4rem">
+                <button class="btn-adm btn-adm-outline" style="font-size:0.7rem;padding:0.3rem 0.6rem"><i class="fas fa-edit"></i></button>
+                <button class="btn-adm btn-adm-danger" style="font-size:0.7rem;padding:0.3rem 0.6rem"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td><td><span class="name">The Sapphire Loft</span></td><td>Tower B</td>
+              <td>620 sq.ft</td><td style="color:var(--accent)">₹38 Lac</td>
+              <td><span class="status-badge status-visited">Available</span></td>
+              <td><i class="fas fa-star" style="color:var(--gold)"></i></td>
+              <td style="display:flex;gap:0.4rem">
+                <button class="btn-adm btn-adm-outline" style="font-size:0.7rem;padding:0.3rem 0.6rem"><i class="fas fa-edit"></i></button>
+                <button class="btn-adm btn-adm-danger" style="font-size:0.7rem;padding:0.3rem 0.6rem"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SETTINGS PAGE
+    ══════════════════════════════════════ -->
+    <div id="page-settings-page" class="admin-page" style="display:none">
+      <div class="chart-card" style="max-width:700px">
+        <div class="chart-title">Site Settings</div>
+        <div id="settings-success" class="alert-adm alert-success" style="display:none">
+          <i class="fas fa-check-circle"></i> Settings saved successfully!
+        </div>
+        <form onsubmit="saveSettings(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div class="form-group">
+              <label class="form-label-adm">Site Name</label>
+              <input class="form-ctrl" value="The Status Residency" name="site_name">
+            </div>
+            <div class="form-group">
+              <label class="form-label-adm">Tagline</label>
+              <input class="form-ctrl" value="Luxurious SOHO 1 BHK Flats" name="site_tagline">
+            </div>
+            <div class="form-group">
+              <label class="form-label-adm">Phone 1</label>
+              <input class="form-ctrl" value="70871-40005" name="phone_1">
+            </div>
+            <div class="form-group">
+              <label class="form-label-adm">Phone 2</label>
+              <input class="form-ctrl" value="82197-26044" name="phone_2">
+            </div>
+            <div class="form-group">
+              <label class="form-label-adm">WhatsApp Number</label>
+              <input class="form-ctrl" value="917087140005" name="whatsapp">
+            </div>
+            <div class="form-group">
+              <label class="form-label-adm">Contact Email</label>
+              <input class="form-ctrl" value="info@statusresidency.com" name="site_email">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label-adm">Address</label>
+            <input class="form-ctrl" value="Greater Mohali, Punjab, India" name="address">
+          </div>
+          <div class="form-group">
+            <label class="form-label-adm">Meta Description</label>
+            <textarea class="form-ctrl" rows="2" name="meta_description">The Status Residency – Luxurious SOHO 1 BHK Flats in Greater Mohali.</textarea>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem">
+            <div class="form-group">
+              <label class="form-label-adm">Facebook URL</label>
+              <input class="form-ctrl" value="https://facebook.com" name="fb_url">
+            </div>
+            <div class="form-group">
+              <label class="form-label-adm">Instagram URL</label>
+              <input class="form-ctrl" value="https://instagram.com" name="instagram_url">
+            </div>
+            <div class="form-group">
+              <label class="form-label-adm">YouTube URL</label>
+              <input class="form-ctrl" value="https://youtube.com" name="youtube_url">
+            </div>
+          </div>
+          <button type="submit" class="btn-adm btn-adm-primary">
+            <i class="fas fa-save"></i> Save Settings
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         OTHER PAGES (placeholder)
+    ══════════════════════════════════════ -->
+    <div id="page-media" class="admin-page" style="display:none">
+      <div class="chart-card">
+        <div class="chart-title">Media Manager</div>
+        <div style="border:2px dashed var(--border);border-radius:12px;padding:3rem;text-align:center;margin-bottom:1.5rem;cursor:pointer" id="drop-zone">
+          <i class="fas fa-cloud-upload-alt" style="font-size:2.5rem;color:var(--accent);margin-bottom:1rem;display:block"></i>
+          <div style="font-size:0.9rem;color:var(--text2)">Drag & drop images here or</div>
+          <button class="btn-adm btn-adm-primary mt-2" onclick="document.getElementById('file-input').click()">Browse Files</button>
+          <input type="file" id="file-input" style="display:none" multiple accept="image/*">
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0.8rem" id="media-grid">
+          <!-- Placeholders -->
+          <div style="aspect-ratio:1;border-radius:8px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text3)"><i class="fas fa-image fa-2x"></i></div>
+          <div style="aspect-ratio:1;border-radius:8px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text3)"><i class="fas fa-image fa-2x"></i></div>
+          <div style="aspect-ratio:1;border-radius:8px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text3)"><i class="fas fa-image fa-2x"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-blogs-cms" class="admin-page" style="display:none">
+      <div class="chart-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+          <div class="chart-title" style="margin:0">Manage Blogs</div>
+          <button class="btn-adm btn-adm-primary"><i class="fas fa-plus"></i> New Blog Post</button>
+        </div>
+        <table class="admin-table">
+          <thead><tr><th>Title</th><th>Category</th><th>Views</th><th>Featured</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="name">Why Greater Mohali is the Next Hotspot</span></td>
+              <td>Market Trends</td><td>342</td>
+              <td><i class="fas fa-star" style="color:var(--gold)"></i></td>
+              <td><span class="status-badge status-booked">Active</span></td>
+              <td style="display:flex;gap:0.4rem">
+                <button class="btn-adm btn-adm-outline" style="font-size:0.7rem;padding:0.3rem 0.6rem"><i class="fas fa-edit"></i></button>
+                <button class="btn-adm btn-adm-danger" style="font-size:0.7rem;padding:0.3rem 0.6rem"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="page-seo-page" class="admin-page" style="display:none">
+      <div class="chart-card" style="max-width:700px">
+        <div class="chart-title">SEO Manager</div>
+        <p style="font-size:0.85rem;color:var(--text2);margin-bottom:1.5rem">Manage meta tags, Open Graph, and structured data for each page.</p>
+        <div class="form-group">
+          <label class="form-label-adm">Page</label>
+          <select class="form-ctrl">
+            <option>Home</option><option>Properties</option><option>About</option>
+            <option>Blog</option><option>Contact</option><option>Pricing</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label-adm">Meta Title</label>
+          <input class="form-ctrl" value="The Status Residency – Luxury SOHO 1 BHK Flats Greater Mohali">
+        </div>
+        <div class="form-group">
+          <label class="form-label-adm">Meta Description</label>
+          <textarea class="form-ctrl" rows="2">Premium luxury SOHO 1 BHK flats in Greater Mohali with world-class amenities.</textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label-adm">Meta Keywords</label>
+          <input class="form-ctrl" value="luxury flats mohali, SOHO flats, 1 BHK Greater Mohali">
+        </div>
+        <div class="form-group">
+          <label class="form-label-adm">OG Image URL</label>
+          <input class="form-ctrl" placeholder="https://...">
+        </div>
+        <button class="btn-adm btn-adm-primary"><i class="fas fa-save"></i> Save SEO</button>
+      </div>
+    </div>
+
+    <div id="page-logs" class="admin-page" style="display:none">
+      <div class="chart-card">
+        <div class="chart-title">Activity Logs</div>
+        <table class="admin-table">
+          <thead><tr><th>Time</th><th>Admin</th><th>Action</th><th>IP</th></tr></thead>
+          <tbody>
+            <tr><td>2025-06-01 10:23</td><td>Super Admin</td><td>Admin logged in</td><td>192.168.1.10</td></tr>
+            <tr><td>2025-06-01 10:25</td><td>Super Admin</td><td>Settings updated</td><td>192.168.1.10</td></tr>
+            <tr><td>2025-06-01 10:30</td><td>Super Admin</td><td>Inquiry #248 updated → visited</td><td>192.168.1.10</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Generic placeholder pages -->
+    <div id="page-sliders" class="admin-page" style="display:none"><div class="chart-card"><div class="chart-title">Manage Sliders</div><p style="color:var(--text2);font-size:0.88rem">Add, edit, or remove hero slider images and text from here.</p></div></div>
+    <div id="page-amenities-cms" class="admin-page" style="display:none"><div class="chart-card"><div class="chart-title">Manage Amenities</div><p style="color:var(--text2);font-size:0.88rem">Control which amenities appear on the website.</p></div></div>
+    <div id="page-testimonials-cms" class="admin-page" style="display:none"><div class="chart-card"><div class="chart-title">Manage Testimonials</div><p style="color:var(--text2);font-size:0.88rem">Add or edit resident testimonials.</p></div></div>
+    <div id="page-gallery-cms" class="admin-page" style="display:none"><div class="chart-card"><div class="chart-title">Manage Gallery</div><p style="color:var(--text2);font-size:0.88rem">Upload and organise gallery images.</p></div></div>
+    <div id="page-faq-cms" class="admin-page" style="display:none"><div class="chart-card"><div class="chart-title">Manage FAQs</div><p style="color:var(--text2);font-size:0.88rem">Add frequently asked questions and answers.</p></div></div>
+    <div id="page-pricing-cms" class="admin-page" style="display:none"><div class="chart-card"><div class="chart-title">Manage Pricing Plans</div><p style="color:var(--text2);font-size:0.88rem">Update flat pricing, features, and plan names.</p></div></div>
+    <div id="page-users-page" class="admin-page" style="display:none"><div class="chart-card"><div class="chart-title">Admin Users</div><p style="color:var(--text2);font-size:0.88rem">Add, edit, or deactivate admin accounts.</p></div></div>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ── PAGE NAVIGATION ─────────────────────────────────────────
+function showPage(id, el) {
+  document.querySelectorAll('.admin-page').forEach(p => p.style.display = 'none');
+  const page = document.getElementById('page-' + id);
+  if (page) page.style.display = 'block';
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  const activeLink = el || document.querySelector(`.sidebar-link[href="#${id}"]`);
+  if (activeLink) activeLink.classList.add('active');
+  const titles = {
+    'dashboard': 'Dashboard', 'inquiries': 'Inquiries',
+    'properties': 'Properties', 'settings-page': 'Settings',
+    'media': 'Media Manager', 'blogs-cms': 'Blogs',
+    'seo-page': 'SEO Manager', 'logs': 'Activity Logs',
+    'sliders': 'Sliders', 'amenities-cms': 'Amenities',
+    'testimonials-cms': 'Testimonials', 'gallery-cms': 'Gallery',
+    'faq-cms': 'FAQs', 'pricing-cms': 'Pricing Plans',
+    'users-page': 'Admin Users',
+  };
+  const heading = document.getElementById('page-heading');
+  if (heading) heading.textContent = titles[id] || id;
+  // Close sidebar on mobile
+  if (window.innerWidth < 992) {
+    document.getElementById('sidebar')?.classList.remove('open');
+  }
+}
+
+function showAdminToast(message) {
+  let toast = document.getElementById('admin-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'admin-toast';
+    toast.className = 'alert-adm alert-success';
+    toast.style.cssText = 'position:fixed;right:1rem;top:1rem;z-index:9999;box-shadow:var(--shadow);background:var(--bg-card)';
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = `<i class="fas fa-check-circle"></i><span>${message}</span>`;
+  toast.style.display = 'flex';
+  setTimeout(() => toast.style.display = 'none', 3000);
+}
+
+function openModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) {
+    modal.classList.add('show');
+  } else {
+    showAdminToast('Use the table actions to add or update content after connecting the database.');
+  }
+}
+
+// ── THEME ────────────────────────────────────────────────────
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('adminTheme', next);
+  document.getElementById('theme-icon').className = next === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+}
+const savedTheme = localStorage.getItem('adminTheme') || 'dark';
+document.documentElement.setAttribute('data-theme', savedTheme);
+document.getElementById('theme-icon').className = savedTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+
+// ── SETTINGS ─────────────────────────────────────────────────
+function saveSettings(e) {
+  e.preventDefault();
+  const el = document.getElementById('settings-success');
+  if (el) {
+    el.style.display = 'flex';
+    setTimeout(() => el.style.display = 'none', 3000);
+  }
+  showAdminToast('Settings saved locally. Connect backend settings route for persistence.');
+}
+
+// ── INQUIRIES DATA ───────────────────────────────────────────
+const inquiries = [
+  { id:248, name:'Rahul Kumar', phone:'9876543210', email:'rahul@example.com', unit:'Premium SOHO', budget:'₹38–50 Lac', date:'15 Jun 2025', status:'visited', created:'01 Jun 2025' },
+  { id:247, name:'Priya Sharma', phone:'9812345678', email:'priya@example.com', unit:'Studio SOHO', budget:'₹32–38 Lac', date:'20 Jun 2025', status:'interested', created:'28 May 2025' },
+  { id:246, name:'Amit Gupta', phone:'9988776655', email:'amit@example.com', unit:'Penthouse SOHO', budget:'₹50+ Lac', date:'1 Jul 2025', status:'booked', created:'25 May 2025' },
+  { id:245, name:'Neha Singh', phone:'9911223344', email:'neha@example.com', unit:'Premium SOHO', budget:'₹38–50 Lac', date:'5 Jul 2025', status:'new', created:'17 May 2025' },
+  { id:244, name:'Vikram Bhatia', phone:'9876012345', email:'vikram@example.com', unit:'Studio SOHO', budget:'₹32–38 Lac', date:'10 Jul 2025', status:'contacted', created:'15 May 2025' },
+];
+
+function renderInquiries(data) {
+  const statusMap = { new:'status-new', contacted:'status-contacted', visited:'status-visited', booked:'status-booked', closed:'status-closed', lost:'status-lost', interested:'status-contacted' };
+  const tbody = document.getElementById('inq-body');
+  if (!tbody) return;
+  tbody.innerHTML = data.map(r => `
+    <tr>
+      <td>#${r.id}</td>
+      <td><span class="name">${r.name}</span></td>
+      <td><span class="phone">${r.phone}</span></td>
+      <td>${r.email}</td>
+      <td>${r.unit}</td>
+      <td>${r.budget}</td>
+      <td>${r.date}</td>
+      <td><span class="status-badge ${statusMap[r.status]||'status-new'}">${r.status}</span></td>
+      <td>${r.created}</td>
+      <td style="display:flex;gap:0.4rem">
+        <button class="btn-adm btn-adm-outline" style="font-size:0.7rem;padding:0.3rem 0.6rem" onclick="viewLead(${r.id})"><i class="fas fa-eye"></i></button>
+        <button class="btn-adm btn-adm-primary" style="font-size:0.7rem;padding:0.3rem 0.6rem" onclick="callLead('${r.phone}')"><i class="fas fa-phone"></i></button>
+      </td>
+    </tr>
+  `).join('');
+}
+renderInquiries(inquiries);
+
+// Filter
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active','btn-adm-primary'));
+    this.classList.add('active');
+    const f = this.dataset.filter;
+    renderInquiries(f === 'all' ? inquiries : inquiries.filter(i => i.status === f));
+  });
+});
+
+// Search
+document.getElementById('inq-search')?.addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  renderInquiries(inquiries.filter(i => i.name.toLowerCase().includes(q) || i.phone.includes(q)));
+});
+
+function callLead(phone) {
+  window.location.href = 'tel:+91' + phone;
+}
+
+function viewLead(id) {
+  const lead = inquiries.find(item => item.id === id);
+  if (!lead) return;
+  showAdminToast(`#${lead.id} ${lead.name} - ${lead.phone}`);
+}
+
+// ── CHARTS ───────────────────────────────────────────────────
+const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+
+const ctxLine = document.getElementById('inquiryChart')?.getContext('2d');
+if (ctxLine && window.Chart) {
+  const gradient = ctxLine.createLinearGradient(0, 0, 0, 200);
+  gradient.addColorStop(0, 'rgba(0,212,255,0.3)');
+  gradient.addColorStop(1, 'rgba(0,212,255,0)');
+
+  new Chart(ctxLine, {
+    type: 'line',
+    data: {
+      labels: ['May 1','May 5','May 10','May 15','May 20','May 25','May 30','Jun 1','Jun 5','Jun 10'],
+      datasets: [{
+        label: 'Inquiries',
+        data: [3,5,4,8,6,12,9,15,11,7],
+        borderColor: '#00d4ff',
+        backgroundColor: gradient,
+        borderWidth: 2,
+        tension: 0.4,
+        fill: true,
+        pointBackgroundColor: '#00d4ff',
+        pointRadius: 4,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: 'rgba(0,210,255,0.06)' }, ticks: { color: '#4a7a9b', font: { size: 10 } } },
+        y: { grid: { color: 'rgba(0,210,255,0.06)' }, ticks: { color: '#4a7a9b', font: { size: 10 } } },
+      },
+    }
+  });
+}
+
+const ctxDough = document.getElementById('statusChart')?.getContext('2d');
+if (ctxDough && window.Chart) {
+  new Chart(ctxDough, {
+    type: 'doughnut',
+    data: {
+      labels: ['New', 'Contacted', 'Visited', 'Booked', 'Lost'],
+      datasets: [{
+        data: [25, 40, 15, 12, 8],
+        backgroundColor: ['#00d4ff','#c9a84c','#0af0c0','#00d47a','#ff5555'],
+        borderWidth: 0,
+        hoverOffset: 8,
+      }]
+    },
+    options: {
+      responsive: true,
+      cutout: '68%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { color: '#8bb8d4', font: { size: 11 }, padding: 12, boxWidth: 12 },
+        }
+      }
+    }
+  });
+}
+
+// Responsive chart row
+function adjustLayout() {
+  const row = document.querySelector('.chart-row');
+  if (row) row.style.gridTemplateColumns = window.innerWidth < 768 ? '1fr' : '2fr 1fr';
+}
+adjustLayout();
+window.addEventListener('resize', adjustLayout);
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || button.type === 'submit' || button.onclick || button.classList.contains('filter-btn') || button.classList.contains('sidebar-toggle') || button.classList.contains('theme-btn')) {
+    return;
+  }
+  if (button.textContent.includes('Export CSV')) {
+    const csv = ['ID,Name,Phone,Email,Unit,Budget,Visit Date,Status,Created']
+      .concat(inquiries.map(i => [i.id, i.name, i.phone, i.email, i.unit, i.budget, i.date, i.status, i.created].map(v => `"${String(v).replaceAll('"', '""')}"`).join(',')))
+      .join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'inquiries.csv';
+    link.click();
+    URL.revokeObjectURL(link.href);
+    showAdminToast('CSV exported.');
+    return;
+  }
+  showAdminToast('Action ready. Connect the database route to make it persistent.');
+});
+</script>
+</body>
+</html>

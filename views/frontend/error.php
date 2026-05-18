@@ -1,0 +1,1 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Service Notice</title><link href="<?= e(asset('css/style.css')) ?>" rel="stylesheet"></head><body><section class="inner-hero"><div class="container"><h1><?= e($message ?? 'Something went wrong') ?></h1><a class="btn-3d" href="<?= e(app_url('/')) ?>">Return Home</a></div></section></body></html>

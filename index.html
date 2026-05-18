@@ -1,0 +1,2988 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Status Residency – Luxurious SOHO 1 BHK Flats in Greater Mohali. Premium fully furnished apartments with world-class amenities.">
+<meta name="keywords" content="luxury flats Greater Mohali, SOHO 1BHK, Status Residency, premium apartments Mohali">
+<meta property="og:title" content="The Status Residency – Greater Mohali">
+<meta property="og:description" content="Luxurious SOHO 1 BHK Flats in Greater Mohali">
+<meta property="og:type" content="website">
+<title>The Status Residency – Greater Mohali | Luxurious SOHO 1 BHK Flats</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* ============================================================
+   CSS VARIABLES – DAY / NIGHT THEMES
+   ============================================================ */
+:root {
+  /* ===== TYPOGRAPHY ===== */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-accent: 'Playfair Display', serif;
+
+  /* ===== TRANSITIONS ===== */
+  --transition-fast: 0.25s ease;
+  --transition: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ===== RADIUS ===== */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+
+  /* ===== SHADOWS ===== */
+  --shadow-soft: 0 8px 30px rgba(0,0,0,0.08);
+  --shadow-medium: 0 15px 50px rgba(0,0,0,0.18);
+  --shadow-strong: 0 25px 80px rgba(0,0,0,0.28);
+
+  /* ===== BLUR ===== */
+  --blur-glass: blur(18px);
+
+  /* ===== COMMON EFFECTS ===== */
+  --gradient-border: linear-gradient(
+    135deg,
+    rgba(0,212,255,0.45),
+    rgba(123,95,255,0.3),
+    rgba(10,240,192,0.35)
+  );
+
+  --glass-effect: rgba(255,255,255,0.04);
+
+  --neon-glow:
+    0 0 10px rgba(0,212,255,0.5),
+    0 0 25px rgba(0,212,255,0.35),
+    0 0 50px rgba(0,212,255,0.2);
+}
+
+/* ========================================================= */
+/* ====================== DARK THEME ======================= */
+/* ========================================================= */
+
+[data-theme="dark"] {
+  /* ===== BACKGROUNDS ===== */
+  --bg-primary: #020817;
+  --bg-secondary: #07111f;
+  --bg-tertiary: #0a1b2f;
+  --bg-card: rgba(10, 22, 40, 0.72);
+  --bg-glass: rgba(0, 190, 255, 0.05);
+
+  /* ===== TEXT ===== */
+  --text-primary: #f3fbff;
+  --text-secondary: #9dc7df;
+  --text-muted: #5f87a3;
+
+  /* ===== ACCENTS ===== */
+  --accent: #00d4ff;
+  --accent2: #00f0c8;
+  --accent3: #7b5fff;
+  --accent4: #ff4fd8;
+  --gold: #d4af37;
+
+  /* ===== BORDERS ===== */
+  --border-color: rgba(0, 212, 255, 0.12);
+  --border-strong: rgba(0, 212, 255, 0.28);
+
+  /* ===== NAVBAR ===== */
+  --nav-bg: rgba(2, 8, 23, 0.88);
+
+  /* ===== HERO ===== */
+  --hero-overlay:
+    linear-gradient(
+      135deg,
+      rgba(2, 8, 23, 0.92) 0%,
+      rgba(0, 52, 95, 0.58) 45%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
+
+  /* ===== GRADIENTS ===== */
+  --gradient-ocean:
+    linear-gradient(
+      135deg,
+      #020817 0%,
+      #071726 35%,
+      #0a2340 70%,
+      #08131f 100%
+    );
+
+  --gradient-accent:
+    linear-gradient(
+      135deg,
+      #00d4ff 0%,
+      #00f0c8 50%,
+      #7b5fff 100%
+    );
+
+  --gradient-card:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.04),
+      rgba(255,255,255,0.01)
+    );
+
+  /* ===== SHADOWS ===== */
+  --glow:
+    0 0 30px rgba(0,212,255,0.28),
+    0 0 60px rgba(0,212,255,0.12);
+
+  --shadow-card:
+    0 20px 60px rgba(0,0,0,0.5),
+    0 0 0 1px rgba(0,212,255,0.08);
+
+  /* ===== SPECIAL ===== */
+  --backdrop-filter: saturate(180%) blur(20px);
+
+  --mesh-gradient:
+    radial-gradient(circle at top left, rgba(0,212,255,0.15), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(123,95,255,0.18), transparent 45%);
+}
+
+/* ========================================================= */
+/* ====================== LIGHT THEME ====================== */
+/* ========================================================= */
+
+[data-theme="light"] {
+  /* ===== BACKGROUNDS ===== */
+  --bg-primary: #f3f9ff;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #eaf4ff;
+  --bg-card: rgba(255,255,255,0.78);
+  --bg-glass: rgba(0, 170, 220, 0.05);
+
+  /* ===== TEXT ===== */
+  --text-primary: #071526;
+  --text-secondary: #335978;
+  --text-muted: #6788a3;
+
+  /* ===== ACCENTS ===== */
+  --accent: #009fd4;
+  --accent2: #00c2a2;
+  --accent3: #6a52ff;
+  --accent4: #ff5ccf;
+  --gold: #c59b28;
+
+  /* ===== BORDERS ===== */
+  --border-color: rgba(0, 145, 210, 0.14);
+  --border-strong: rgba(0, 145, 210, 0.25);
+
+  /* ===== NAVBAR ===== */
+  --nav-bg: rgba(243,249,255,0.82);
+
+  /* ===== HERO ===== */
+  --hero-overlay:
+    linear-gradient(
+      135deg,
+      rgba(243,249,255,0.92) 0%,
+      rgba(0,140,210,0.18) 50%,
+      rgba(255,255,255,0.6) 100%
+    );
+
+  /* ===== GRADIENTS ===== */
+  --gradient-ocean:
+    linear-gradient(
+      135deg,
+      #edf7ff 0%,
+      #f7fbff 40%,
+      #e6f4ff 100%
+    );
+
+  --gradient-accent:
+    linear-gradient(
+      135deg,
+      #00a8e8 0%,
+      #00c9a7 50%,
+      #6a52ff 100%
+    );
+
+  --gradient-card:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.9),
+      rgba(240,248,255,0.7)
+    );
+
+  /* ===== SHADOWS ===== */
+  --glow:
+    0 0 20px rgba(0,136,187,0.18),
+    0 0 45px rgba(0,136,187,0.08);
+
+  --shadow-card:
+    0 12px 40px rgba(0,100,160,0.12),
+    0 0 0 1px rgba(0,150,200,0.08);
+
+  /* ===== SPECIAL ===== */
+  --backdrop-filter: saturate(180%) blur(18px);
+
+  --mesh-gradient:
+    radial-gradient(circle at top left, rgba(0,180,255,0.12), transparent 38%),
+    radial-gradient(circle at bottom right, rgba(106,82,255,0.12), transparent 42%);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+
+/* Custom Cursor */
+.cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.15s ease, opacity 0.3s;
+  mix-blend-mode: screen;
+  box-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent);
+}
+.cursor-ring {
+  position: fixed;
+  width: 40px; height: 40px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transition: transform 0.4s ease, width 0.3s, height 0.3s, opacity 0.3s;
+  opacity: 0.5;
+}
+
+/* Page Loader */
+#page-loader {
+  position: fixed; inset: 0;
+  background: var(--bg-primary);
+  z-index: 100000;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.3s ease;
+}
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  color: var(--accent);
+  letter-spacing: 0.3em;
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+.loader-bar {
+  width: 200px; height: 2px;
+  background: rgba(255,255,255,0.1);
+  margin-top: 2rem; border-radius: 2px; overflow: hidden;
+}
+.loader-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  width: 0;
+  animation: load-fill 1s ease forwards;
+  border-radius: 2px;
+}
+
+@keyframes load-fill { to { width: 100%; } }
+@keyframes pulse-glow {
+  0%,100% { text-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent); }
+  50% { text-shadow: 0 0 40px var(--accent), 0 0 80px var(--accent), 0 0 120px var(--accent); }
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.8rem 0;
+  transition: all var(--transition);
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+}
+.navbar.scrolled {
+  padding: 0.5rem 0;
+  box-shadow: var(--glow);
+}
+.navbar-brand {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text-primary) !important;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+.brand-accent { color: var(--accent); }
+.brand-sub {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem !important;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  width: 0; height: 1px;
+  background: var(--accent);
+  transition: all 0.3s;
+  transform: translateX(-50%);
+  box-shadow: 0 0 8px var(--accent);
+}
+.nav-link:hover { color: var(--accent) !important; }
+.nav-link:hover::after { width: 60%; }
+
+/* Theme Toggle */
+.theme-toggle {
+  position: relative;
+  width: 56px; height: 28px;
+  border-radius: 14px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6px;
+  overflow: hidden;
+}
+.theme-toggle .sun { color: #f9a825; font-size: 0.75rem; z-index: 2; }
+.theme-toggle .moon { color: var(--accent); font-size: 0.75rem; z-index: 2; }
+.theme-toggle .ball {
+  position: absolute;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  top: 2px; left: 2px;
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 0 10px var(--accent);
+}
+[data-theme="light"] .theme-toggle .ball { transform: translateX(28px); }
+
+/* ============================================================
+   3D BUTTON SYSTEM
+   ============================================================ */
+.btn-luxury {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 2.2rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none; outline: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  overflow: hidden;
+  text-decoration: none;
+  transform-style: preserve-3d;
+  z-index: 1;
+}
+.btn-luxury::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  transition: opacity 0.3s;
+}
+.btn-luxury::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -60%;
+  width: 40%; height: 200%;
+  background: rgba(255,255,255,0.3);
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+}
+.btn-luxury:hover::after { left: 120%; }
+.btn-luxury:hover { transform: translateY(-3px) scale(1.02); }
+.btn-luxury:active { transform: translateY(1px) scale(0.98); }
+
+.btn-primary-luxury {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  color: #020c1b;
+  box-shadow: 0 8px 25px rgba(0,212,255,0.35), 0 4px 0 rgba(0,100,130,0.5);
+}
+.btn-primary-luxury:hover {
+  box-shadow: 0 15px 40px rgba(0,212,255,0.5), 0 0 0 2px var(--accent), 0 4px 0 rgba(0,100,130,0.5);
+  color: #020c1b;
+}
+
+.btn-outline-luxury {
+  background: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 4px 15px rgba(0,212,255,0.1), inset 0 0 20px rgba(0,212,255,0.03);
+}
+.btn-outline-luxury:hover {
+  background: rgba(0,212,255,0.08);
+  box-shadow: 0 8px 30px rgba(0,212,255,0.25), 0 0 0 1px var(--accent);
+  color: var(--accent);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #c9a84c 0%, #f0d080 50%, #c9a84c 100%);
+  color: #0a0a0a;
+  box-shadow: 0 8px 25px rgba(201,168,76,0.4), 0 4px 0 rgba(100,80,20,0.4);
+}
+.btn-gold:hover {
+  box-shadow: 0 15px 40px rgba(201,168,76,0.6), 0 0 0 2px var(--gold);
+  color: #0a0a0a;
+}
+
+/* WhatsApp Button */
+.btn-whatsapp {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: white;
+  box-shadow: 0 8px 25px rgba(37,211,102,0.35);
+}
+.btn-whatsapp:hover {
+  box-shadow: 0 15px 40px rgba(37,211,102,0.5);
+  color: white;
+}
+
+/* Floating WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  z-index: 999;
+  animation: float-wa 3s ease-in-out infinite;
+}
+.whatsapp-float a {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 1.5rem;
+  box-shadow: 0 8px 25px rgba(37,211,102,0.5);
+  transition: all 0.3s;
+  text-decoration: none;
+}
+.whatsapp-float a:hover { transform: scale(1.15); }
+@keyframes float-wa {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero {
+  position: relative;
+  height: 100vh; min-height: 700px;
+  display: flex; align-items: center;
+  overflow: hidden;
+  background: var(--gradient-ocean);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(0,212,255,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(10,240,192,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 80%, rgba(123,95,255,0.05) 0%, transparent 60%);
+  animation: hero-bg-shift 8s ease-in-out infinite alternate;
+}
+@keyframes hero-bg-shift {
+  0% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* Animated Ocean Waves */
+.ocean-waves {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 120px; overflow: hidden;
+}
+.wave {
+  position: absolute; bottom: 0;
+  width: 200%; height: 120px;
+  background: var(--bg-secondary);
+  opacity: 0.3;
+  border-radius: 100% 100% 0 0;
+}
+.wave1 {
+  animation: wave-anim 6s linear infinite;
+  background: linear-gradient(0deg, var(--accent) 0%, transparent 100%);
+  opacity: 0.08;
+}
+.wave2 {
+  animation: wave-anim 8s linear infinite reverse;
+  opacity: 0.05;
+  background: linear-gradient(0deg, var(--accent2) 0%, transparent 100%);
+}
+@keyframes wave-anim {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Floating Particles */
+.particles {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: particle-float linear infinite;
+  opacity: 0;
+}
+@keyframes particle-float {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-100px) scale(1); opacity: 0; }
+}
+
+.hero-content { position: relative; z-index: 5; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.4rem 1.2rem;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  backdrop-filter: blur(10px);
+  margin-bottom: 1.5rem;
+  animation: fadeInDown 1s ease 0.3s both;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: blink 1.5s ease infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--text-primary);
+  animation: fadeInUp 1s ease 0.5s both;
+  margin-bottom: 0.3rem;
+}
+.hero-title strong {
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% auto;
+  animation: gradient-shift 4s linear infinite;
+}
+@keyframes gradient-shift { 0%{background-position:0%} 100%{background-position:200%} }
+
+.hero-subtitle {
+  font-family: var(--font-accent);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--gold);
+  font-style: italic;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 1s ease 0.7s both;
+}
+.hero-desc {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 500px;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 1s ease 0.9s both;
+}
+.hero-actions { animation: fadeInUp 1s ease 1.1s both; }
+
+/* Stats Row */
+.hero-stats {
+  display: flex; gap: 2.5rem;
+  margin-top: 3.5rem;
+  animation: fadeInUp 1s ease 1.3s both;
+  flex-wrap: wrap;
+}
+.stat-item { text-align: center; }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  display: block;
+}
+.stat-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+/* Floating Card */
+.hero-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem;
+  animation: fadeInRight 1s ease 0.8s both, float-card 4s ease-in-out infinite 2s;
+  box-shadow: var(--shadow-card);
+}
+@keyframes float-card {
+  0%,100% { transform: translateY(0) rotate(0.5deg); }
+  50% { transform: translateY(-12px) rotate(-0.5deg); }
+}
+.hero-card-badge {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #020c1b;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+.hero-card-price {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.hero-card-price span {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.hero-card-features { margin: 1.2rem 0; }
+.hero-card-feature {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.hero-card-feature:last-child { border: none; }
+.hero-card-feature i { color: var(--accent); width: 16px; }
+
+/* Keyframes */
+@keyframes fadeInDown {
+  from { opacity:0; transform:translateY(-20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeInRight {
+  from { opacity:0; transform:translateX(40px); }
+  to { opacity:1; transform:translateX(0); }
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+section { padding: 5rem 0; }
+.section-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+  position: relative;
+  padding-left: 2rem;
+}
+.section-tag::before {
+  content: '';
+  position: absolute; left: 0; top: 50%;
+  width: 1.2rem; height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 1.2rem;
+}
+.section-title strong { font-weight: 700; }
+.section-desc {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: 560px;
+}
+.divider {
+  display: flex; align-items: center; gap: 1rem;
+  margin: 1.5rem 0;
+}
+.divider-line { flex: 1; height: 1px; background: var(--border-color); }
+.divider-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* ============================================================
+   GLASS CARDS
+   ============================================================ */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.glass-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.4), 0 0 0 1px var(--accent), var(--glow);
+}
+
+/* ============================================================
+   WHY CHOOSE US
+   ============================================================ */
+#why-us { background: var(--bg-secondary); }
+.feature-card {
+  padding: 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.feature-card::before {
+  content: '';
+  position: absolute; top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 60%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  transition: width 0.4s;
+}
+.feature-card:hover::before { width: 100%; }
+.feature-icon {
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  color: var(--accent);
+  margin: 0 auto 1.5rem;
+  transition: all 0.4s;
+  position: relative;
+}
+.feature-icon::after {
+  content: '';
+  position: absolute; inset: -8px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  opacity: 0;
+  transition: all 0.4s;
+}
+.feature-card:hover .feature-icon {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #020c1b;
+  box-shadow: 0 0 30px rgba(0,212,255,0.4);
+}
+.feature-card:hover .feature-icon::after { opacity: 0.3; transform: scale(1.1); }
+.feature-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.7rem;
+}
+.feature-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   AMENITIES
+   ============================================================ */
+#amenities { background: var(--bg-primary); }
+.amenity-card {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  cursor: default;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.amenity-icon-wrap {
+  position: relative;
+  width: 80px; height: 80px;
+  margin: 0 auto 1.2rem;
+}
+.amenity-icon-bg {
+  position: absolute; inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  opacity: 0.1;
+  transition: opacity 0.3s, transform 0.4s;
+  transform: rotate(12deg);
+}
+.amenity-card:hover .amenity-icon-bg { opacity: 0.2; transform: rotate(0deg); }
+.amenity-icon {
+  position: relative; z-index: 2;
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  color: var(--accent);
+}
+.amenity-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   PROPERTIES
+   ============================================================ */
+#properties { background: var(--bg-secondary); }
+.property-card { cursor: pointer; }
+.property-card, .pricing-card, .testimonial-card, .blog-card, .floor-plan-card, .feature-card {
+  height: 100%;
+}
+.property-img-wrap {
+  position: relative; overflow: hidden;
+  height: 220px;
+  background: linear-gradient(135deg, var(--bg-primary), var(--bg-card));
+  display: flex; align-items: center; justify-content: center;
+}
+.property-img-placeholder {
+  font-size: 4rem; color: var(--border-color);
+}
+.property-badge {
+  position: absolute; top: 1rem; left: 1rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #020c1b;
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.1em; padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+}
+.property-badge.sold { background: linear-gradient(135deg,#ff4444,#cc0000); color: white; }
+.property-body { padding: 1.5rem; }
+.property-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem; font-weight: 600;
+  color: var(--text-primary); margin-bottom: 0.3rem;
+}
+.property-location {
+  font-size: 0.8rem; color: var(--text-muted);
+  display: flex; align-items: center; gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.property-specs {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+.prop-spec {
+  font-size: 0.75rem; color: var(--text-secondary);
+  display: flex; align-items: center; gap: 0.3rem;
+}
+.prop-spec i { color: var(--accent); }
+.property-price {
+  font-family: var(--font-display);
+  font-size: 1.6rem; font-weight: 700;
+  color: var(--accent);
+}
+.property-price span { font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
+
+/* ============================================================
+   PRICING
+   ============================================================ */
+#pricing { background: var(--bg-primary); }
+.pricing-card {
+  padding: 2.5rem;
+  text-align: center;
+  position: relative;
+}
+.pricing-card.featured {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 1px var(--accent), var(--glow), var(--shadow-card);
+}
+.pricing-crown {
+  position: absolute; top: -15px; left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #020c1b;
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.15em; padding: 0.3rem 1.2rem;
+  border-radius: 50px;
+}
+.pricing-plan {
+  font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.2em; color: var(--text-muted);
+  text-transform: uppercase; margin-bottom: 1rem;
+}
+.pricing-price {
+  font-family: var(--font-display);
+  font-size: 3rem; font-weight: 700;
+  color: var(--text-primary); line-height: 1;
+}
+.pricing-price .currency {
+  font-size: 1.5rem; vertical-align: top; margin-top: 0.5rem;
+  display: inline-block;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.pricing-price .period {
+  font-size: 0.85rem; color: var(--text-muted); font-weight: 400;
+}
+.pricing-features { text-align: left; margin: 2rem 0; }
+.pricing-feature {
+  display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.5rem 0;
+  font-size: 0.85rem; color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+.pricing-feature:last-child { border: none; }
+.pricing-feature i { color: var(--accent); }
+.pricing-feature.na { color: var(--text-muted); text-decoration: line-through; }
+.pricing-feature.na i { color: var(--text-muted); }
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+#gallery { background: var(--bg-secondary); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 200px);
+  gap: 0.75rem;
+}
+.gallery-item {
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.gallery-item:hover { transform: scale(1.03); z-index: 5; }
+.gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.gallery-item:nth-child(4) { grid-column: span 2; }
+.gallery-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, var(--bg-primary), var(--bg-card));
+}
+.gallery-placeholder i { font-size: 2.5rem; color: var(--border-color); }
+.gallery-placeholder span { font-size: 0.75rem; color: var(--text-muted); }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(2,12,27,0.8), transparent);
+  opacity: 0; transition: opacity 0.3s;
+  display: flex; align-items: flex-end; padding: 1rem;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay span {
+  color: white; font-size: 0.8rem;
+  font-weight: 600; letter-spacing: 0.1em;
+}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+#testimonials { background: var(--bg-primary); }
+.testimonial-card {
+  padding: 2.5rem;
+  position: relative;
+}
+.testimonial-card::before {
+  content: '"';
+  position: absolute; top: 1rem; right: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 6rem; line-height: 1;
+  color: var(--border-color);
+}
+.testimonial-stars { color: var(--gold); margin-bottom: 1rem; font-size: 0.9rem; }
+.testimonial-text {
+  font-family: var(--font-accent);
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+.testimonial-author { display: flex; align-items: center; gap: 1rem; }
+.testimonial-avatar {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.2rem; font-weight: 700;
+  color: #020c1b;
+  border: 2px solid var(--border-color);
+}
+.testimonial-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+.testimonial-role { font-size: 0.75rem; color: var(--text-muted); }
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+#faq { background: var(--bg-secondary); }
+.faq-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.faq-item.active { border-color: var(--accent); }
+.faq-question {
+  padding: 1.2rem 1.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  transition: color 0.3s;
+}
+.faq-item.active .faq-question { color: var(--accent); }
+.faq-icon {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+.faq-item.active .faq-icon {
+  background: var(--accent);
+  color: #020c1b;
+  border-color: var(--accent);
+  transform: rotate(45deg);
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  padding: 0 1.5rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+.faq-item.active .faq-answer {
+  max-height: 200px;
+  padding: 0 1.5rem 1.2rem;
+}
+
+/* ============================================================
+   CONTACT / BOOKING
+   ============================================================ */
+#contact { background: var(--bg-primary); }
+.form-control-luxury {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  padding: 0.85rem 1.2rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  width: 100%;
+}
+.form-control-luxury:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+  background: rgba(0,212,255,0.03);
+}
+.form-control-luxury::placeholder { color: var(--text-muted); }
+.form-label-luxury {
+  font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-muted); display: block;
+  margin-bottom: 0.4rem;
+}
+.contact-info-card {
+  padding: 2rem;
+  height: 100%;
+}
+.contact-info-item {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.contact-info-item:last-child { border: none; }
+.contact-info-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent); font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.contact-info-label {
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 0.2rem;
+}
+.contact-info-value {
+  font-size: 0.92rem; color: var(--text-primary); font-weight: 500;
+}
+.contact-info-value a { color: inherit; text-decoration: none; }
+.contact-info-value a:hover { color: var(--accent); }
+
+/* ============================================================
+   BLOG
+   ============================================================ */
+#blogs { background: var(--bg-secondary); }
+.blog-card { cursor: pointer; }
+.blog-img-wrap {
+  height: 180px;
+  background: linear-gradient(135deg, var(--bg-primary), var(--bg-card));
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; position: relative;
+}
+.blog-img-icon { font-size: 3rem; color: var(--border-color); }
+.blog-category {
+  position: absolute; bottom: 0.8rem; left: 0.8rem;
+  background: var(--accent); color: #020c1b;
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.12em; padding: 0.25rem 0.7rem;
+  border-radius: 50px;
+}
+.blog-body { padding: 1.5rem; }
+.blog-meta {
+  font-size: 0.72rem; color: var(--text-muted);
+  display: flex; gap: 1rem; margin-bottom: 0.7rem;
+}
+.blog-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem; font-weight: 600;
+  color: var(--text-primary); line-height: 1.4;
+  margin-bottom: 0.6rem;
+  transition: color 0.3s;
+}
+.blog-card:hover .blog-title { color: var(--accent); }
+.blog-excerpt { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.7; }
+
+/* ============================================================
+   VIDEO SECTION
+   ============================================================ */
+#video-section {
+  background: var(--bg-primary);
+  position: relative; overflow: hidden;
+}
+.video-container {
+  position: relative;
+  border-radius: 20px; overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  min-height: 400px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-card);
+}
+.video-play-btn {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; color: #020c1b;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+  box-shadow: 0 0 40px rgba(0,212,255,0.4);
+}
+.video-play-btn::after {
+  content: '';
+  position: absolute; inset: -15px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,212,255,0.3);
+  animation: pulse-ring 2s ease-out infinite;
+}
+.video-play-btn::before {
+  content: '';
+  position: absolute; inset: -30px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,212,255,0.15);
+  animation: pulse-ring 2s ease-out 0.5s infinite;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.video-play-btn:hover { transform: scale(1.1); box-shadow: 0 0 60px rgba(0,212,255,0.6); }
+
+/* ============================================================
+   FLOOR PLANS
+   ============================================================ */
+#floor-plans { background: var(--bg-secondary); }
+.floor-plan-card { padding: 2rem; cursor: pointer; }
+.floor-plan-visual {
+  height: 200px;
+  background: var(--bg-primary);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.floor-plan-svg { width: 80%; opacity: 0.6; }
+
+/* ============================================================
+   MAP
+   ============================================================ */
+#map-section { background: var(--bg-primary); }
+.map-container {
+  height: 400px;
+  border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.map-placeholder {
+  text-align: center;
+  color: var(--text-muted);
+}
+.map-placeholder i { font-size: 3rem; color: var(--accent); margin-bottom: 1rem; display: block; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding-top: 4rem;
+}
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.8rem; font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+.footer-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  max-width: 300px;
+  margin-bottom: 1.5rem;
+}
+.footer-heading {
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1.2rem;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 0.5rem; }
+.footer-links a {
+  font-size: 0.85rem; color: var(--text-muted);
+  text-decoration: none; transition: all 0.3s;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.footer-links a::before { content: '›'; color: var(--accent); transition: transform 0.3s; }
+.footer-links a:hover { color: var(--accent); }
+.footer-links a:hover::before { transform: translateX(3px); }
+.footer-social { display: flex; gap: 0.8rem; margin-top: 1rem; }
+.social-btn {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.social-btn:hover {
+  background: var(--accent);
+  color: #020c1b;
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(0,212,255,0.3);
+  transform: translateY(-3px);
+}
+.footer-bottom {
+  border-top: 1px solid var(--border-color);
+  padding: 1.5rem 0;
+  margin-top: 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-bottom-text {
+  font-size: 0.78rem; color: var(--text-muted);
+}
+.footer-bottom-text a { color: var(--accent); text-decoration: none; }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a {
+  font-size: 0.78rem; color: var(--text-muted);
+  text-decoration: none; transition: color 0.3s;
+}
+.footer-bottom-links a:hover { color: var(--accent); }
+
+/* ============================================================
+   SCROLL PROGRESS BAR
+   ============================================================ */
+.scroll-progress {
+  position: fixed; top: 0; left: 0;
+  height: 2px; width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  z-index: 9999;
+  transition: width 0.1s;
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+.back-to-top {
+  position: fixed; bottom: 6rem; right: 2rem;
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent); font-size: 1rem;
+  cursor: pointer;
+  opacity: 0; pointer-events: none;
+  transition: all 0.3s;
+  z-index: 998;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+}
+.back-to-top.visible { opacity: 1; pointer-events: auto; }
+.back-to-top:hover { background: var(--accent); color: #020c1b; transform: translateY(-3px); }
+
+/* ============================================================
+   SUCCESS / ERROR MESSAGES
+   ============================================================ */
+.alert-luxury {
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  border: 1px solid;
+  margin-bottom: 1rem;
+  display: none;
+}
+.alert-luxury.success {
+  background: rgba(10,240,192,0.08);
+  border-color: var(--accent2);
+  color: var(--accent2);
+}
+.alert-luxury.error {
+  background: rgba(255,68,68,0.08);
+  border-color: #ff4444;
+  color: #ff4444;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--nav-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+  }
+  .navbar-nav { align-items: stretch !important; }
+  .nav-link { padding: 0.75rem 0.25rem !important; }
+  .hero { min-height: auto; height: auto; padding-top: 8rem; padding-bottom: 5rem; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+  .gallery-item:nth-child(4) { grid-column: span 1; }
+  .hero-card { display: none; }
+}
+@media (max-width: 767px) {
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stats { gap: 1.2rem; justify-content: space-between; }
+  .hero-actions, .d-flex.gap-3 { flex-direction: column; }
+  .btn-luxury { width: 100%; justify-content: center; padding-inline: 1rem; white-space: normal; text-align: center; }
+  section { padding: 3.5rem 0; }
+  .cursor, .cursor-ring { display: none; }
+  .whatsapp-float { right: 1rem; bottom: 1rem; }
+  .back-to-top { right: 1rem; bottom: 5rem; }
+}
+@media (max-width: 480px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item:nth-child(1) { grid-column: span 1; }
+  .gallery-item:nth-child(4) { grid-column: span 1; }
+  .hero-title { font-size: 2.45rem; }
+  .navbar-brand { font-size: 1.25rem; }
+  .brand-sub { letter-spacing: 0.12em; }
+}
+
+/* Ripple effect */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-anim 0.6s linear;
+  background: rgba(255,255,255,0.3);
+  pointer-events: none;
+}
+@keyframes ripple-anim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* Glow text utility */
+.glow-text {
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(0,212,255,0.5);
+}
+
+/* Navbar toggler custom */
+.navbar-toggler { border: 1px solid var(--border-color); padding: 0.4rem 0.6rem; }
+.navbar-toggler-icon { font-size: 1.2rem; color: var(--accent); }
+.navbar-collapse { border-radius: 14px; }
+
+img, svg, video, canvas { max-width: 100%; height: auto; }
+.row { min-width: 0; }
+.container { max-width: min(1140px, calc(100% - 24px)); }
+
+/* Responsive stability layer */
+body.nav-open { overflow: hidden; }
+section[id] { scroll-margin-top: 92px; }
+.navbar .container { gap: 1rem; }
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(0,212,255,0.18);
+}
+.navbar-collapse {
+  transition: height 0.28s ease, opacity 0.24s ease;
+}
+.btn-luxury, .theme-toggle, .navbar-toggler, .faq-question, .video-play-btn,
+.whatsapp-float a, .back-to-top, .social-btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-luxury { min-height: 44px; }
+.hero-content, .section-title, .section-desc, .footer-desc { overflow-wrap: anywhere; }
+.hero .row, #contact .row, footer .row { row-gap: 2rem; }
+.glass-card { will-change: transform; }
+.property-body, .blog-body, .pricing-card, .testimonial-card, .floor-plan-card {
+  display: flex;
+  flex-direction: column;
+}
+.property-body .btn-luxury,
+.blog-body .btn-luxury,
+.pricing-card .btn-luxury {
+  margin-top: auto;
+}
+.amenity-card, .feature-card, .property-card, .pricing-card, .testimonial-card,
+.blog-card, .floor-plan-card, .contact-info-card {
+  min-width: 0;
+}
+.contact-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.footer-links {
+  padding-left: 0;
+}
+.footer-bottom-links {
+  flex-wrap: wrap;
+}
+.whatsapp-float, .back-to-top {
+  transform: translateZ(0);
+}
+
+@media (min-width: 1200px) {
+  .container { max-width: 1180px; }
+  .hero { min-height: 760px; }
+}
+
+@media (min-width: 1600px) {
+  .container { max-width: 1320px; }
+  .hero-title { font-size: 6.4rem; }
+}
+
+@media (max-width: 1199px) {
+  .hero-title { font-size: clamp(2.8rem, 7vw, 5rem); }
+  .hero-stats { gap: 1.75rem; }
+  .pricing-card, .feature-card, .testimonial-card { padding: 2rem; }
+}
+
+@media (max-width: 991px) {
+  .navbar { padding: 0.7rem 0; }
+  .navbar .container { align-items: center; }
+  .navbar-collapse {
+    max-height: calc(100vh - 92px);
+    overflow-y: auto;
+  }
+  .nav-link::after { left: 0; transform: none; }
+  .nav-link:hover::after, .nav-link.active::after { width: 42px; }
+  .hero-content { text-align: center; }
+  .hero-desc { margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .section-tag { padding-left: 0; }
+  .section-tag::before { display: none; }
+  #amenities .section-desc { max-width: none; }
+  .video-container, .map-container { min-height: 320px; height: 320px; }
+  footer { padding-top: 3rem; }
+}
+
+@media (max-width: 767px) {
+  body { font-size: 15px; }
+  .container { max-width: calc(100% - 20px); }
+  .navbar-brand { max-width: 210px; line-height: 1.05; }
+  .theme-toggle { width: 50px; height: 26px; flex-shrink: 0; }
+  .theme-toggle .ball { width: 20px; height: 20px; }
+  [data-theme="light"] .theme-toggle .ball { transform: translateX(24px); }
+  .hero { padding-top: 7.25rem; padding-bottom: 4rem; }
+  .hero-title { font-size: clamp(2.25rem, 13vw, 3.5rem); }
+  .hero-desc { font-size: 0.95rem; line-height: 1.75; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin-top: 2.25rem;
+  }
+  .stat-item { padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-glass); }
+  .stat-number { font-size: 1.8rem; }
+  .feature-card, .pricing-card, .testimonial-card, .floor-plan-card, .contact-info-card,
+  #contact .glass-card { padding: 1.4rem; }
+  .amenity-card { padding: 1.35rem 0.75rem; }
+  .amenity-icon-wrap { width: 64px; height: 64px; }
+  .amenity-icon { font-size: 1.55rem; }
+  .property-img-wrap, .blog-img-wrap { height: 170px; }
+  .gallery-grid { grid-auto-rows: 180px; grid-template-rows: none; }
+  .gallery-item { min-height: 180px; }
+  .video-container, .map-container { min-height: 280px; height: 280px; border-radius: 14px; }
+  .contact-info-item { gap: 0.8rem; }
+  .contact-actions { flex-direction: column; }
+  .footer-desc { max-width: none; }
+  .footer-bottom { align-items: flex-start; flex-direction: column; }
+  .footer-bottom-links { gap: 1rem; }
+  .toast-notification { left: 1rem; right: 1rem; max-width: none; }
+}
+
+@media (max-width: 420px) {
+  .container { max-width: calc(100% - 16px); }
+  section { padding: 3rem 0; }
+  .hero-badge { letter-spacing: 0.12em; padding-inline: 0.9rem; }
+  .hero-stats { grid-template-columns: 1fr; }
+  .btn-luxury { font-size: 0.76rem; letter-spacing: 0.1em; }
+  .footer-social { flex-wrap: wrap; }
+  .whatsapp-float a { width: 54px; height: 54px; }
+  .back-to-top { width: 40px; height: 40px; }
+}
+
+@media (hover: none) {
+  .glass-card:hover, .btn-luxury:hover, .gallery-item:hover, .social-btn:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Notification toast */
+.toast-notification {
+  position: fixed; top: 5rem; right: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  backdrop-filter: blur(20px);
+  z-index: 9999;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  transform: translateX(150%);
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  max-width: 300px;
+  box-shadow: var(--shadow-card);
+}
+.toast-notification.show { transform: translateX(0); }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scroll-progress"></div>
+
+<!-- Page Loader -->
+<div id="page-loader">
+  <div class="loader-logo">THE STATUS RESIDENCY</div>
+  <div style="font-size:0.65rem;letter-spacing:0.4em;color:var(--text-muted);margin-top:0.5rem;">GREATER MOHALI</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast-notification" id="toast">
+  <i class="fas fa-check-circle me-2" style="color:var(--accent2)"></i>
+  <span id="toast-msg">Message sent successfully!</span>
+</div>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#home">
+      THE <span class="brand-accent">STATUS</span>
+      <span class="brand-sub">Residency · Greater Mohali</span>
+    </a>
+    <div class="d-flex align-items-center gap-3">
+      <!-- Theme Toggle -->
+      <div class="theme-toggle" id="themeToggle" title="Toggle Day/Night Mode">
+        <i class="fas fa-sun sun"></i>
+        <div class="ball"></div>
+        <i class="fas fa-moon moon"></i>
+      </div>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <i class="fas fa-bars navbar-toggler-icon"></i>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#properties">Properties</a></li>
+        <li class="nav-item"><a class="nav-link" href="#amenities">Amenities</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#blogs">Blogs</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item ms-lg-2">
+          <a href="#contact" class="btn-luxury btn-primary-luxury" style="font-size:0.75rem;padding:0.6rem 1.4rem;">
+            Book Visit
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+
+  <!-- Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Ocean Waves -->
+  <div class="ocean-waves">
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+  </div>
+
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span>Now Accepting Bookings</span>
+          </div>
+          <div class="hero-title">
+            Luxurious<br>
+            <strong>SOHO Living</strong><br>
+            Redefined.
+          </div>
+          <div class="hero-subtitle">The Status Residency · Greater Mohali</div>
+          <p class="hero-desc">
+            Experience ultra-premium 1 BHK SOHO flats crafted for those who demand the finest. 
+            Fully furnished, ocean-inspired, and built for the future.
+          </p>
+          <div class="hero-actions d-flex gap-3 flex-wrap">
+            <a href="#contact" class="btn-luxury btn-primary-luxury">
+              <i class="fas fa-calendar-check"></i> Book Site Visit
+            </a>
+            <a href="#properties" class="btn-luxury btn-outline-luxury">
+              <i class="fas fa-building"></i> View Properties
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number" data-count="250">250+</span>
+              <span class="stat-label">Happy Residents</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">1 BHK</span>
+              <span class="stat-label">SOHO Flats</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">5★</span>
+              <span class="stat-label">Amenities</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">24/7</span>
+              <span class="stat-label">Security</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="hero-card glass-card">
+          <div class="hero-card-badge">⭐ FEATURED UNIT</div>
+          <div class="hero-card-price">
+            ₹32 Lac <span>onwards</span>
+          </div>
+          <div class="hero-card-features mt-3">
+            <div class="hero-card-feature">
+              <i class="fas fa-vector-square"></i>
+              <span>500–650 sq. ft. Carpet Area</span>
+            </div>
+            <div class="hero-card-feature">
+              <i class="fas fa-couch"></i>
+              <span>Fully Furnished &amp; Ready to Move</span>
+            </div>
+            <div class="hero-card-feature">
+              <i class="fas fa-dumbbell"></i>
+              <span>Gym, Billiards &amp; Club House</span>
+            </div>
+            <div class="hero-card-feature">
+              <i class="fas fa-bolt"></i>
+              <span>24 Hrs Power Backup &amp; Security</span>
+            </div>
+            <div class="hero-card-feature">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Greater Mohali, Punjab</span>
+            </div>
+          </div>
+          <a href="tel:+917087140005" class="btn-luxury btn-primary-luxury w-100 d-flex justify-content-center mt-3">
+            <i class="fas fa-phone-alt"></i> Call Now
+          </a>
+          <a href="https://wa.me/917087140005" class="btn-luxury btn-whatsapp w-100 d-flex justify-content-center mt-2" target="_blank">
+            <i class="fab fa-whatsapp"></i> WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US
+     ============================================================ -->
+<section id="why-us">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-tag mx-auto" style="padding-left:0;padding-right:2rem;display:inline-block;">Why Choose Us</div>
+      <div class="section-title mt-2">Crafted For <strong>Extraordinary Living</strong></div>
+      <p class="section-desc mx-auto text-center">Every detail of The Status Residency has been meticulously designed to exceed expectations.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card feature-card">
+          <div class="feature-icon"><i class="fas fa-gem"></i></div>
+          <div class="feature-title">Premium Quality</div>
+          <p class="feature-desc">Italian marble, branded fittings, and ultra-premium interiors that redefine luxury living in Mohali.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass-card feature-card">
+          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="feature-title">24/7 Security</div>
+          <p class="feature-desc">Multi-tier security with CCTV surveillance, trained guards, and smart access control systems.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="glass-card feature-card">
+          <div class="feature-icon"><i class="fas fa-map-pin"></i></div>
+          <div class="feature-title">Prime Location</div>
+          <p class="feature-desc">Strategically located in Greater Mohali with excellent connectivity to Chandigarh &amp; IT corridors.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+        <div class="glass-card feature-card">
+          <div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div>
+          <div class="feature-title">Best Value</div>
+          <p class="feature-desc">Competitive pricing with flexible payment plans and home loan assistance for your dream home.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     AMENITIES
+     ============================================================ -->
+<section id="amenities">
+  <div class="container">
+    <div class="row align-items-center mb-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="section-tag">World-Class</div>
+        <div class="section-title">Extraordinary <strong>Amenities</strong></div>
+        <p class="section-desc">Every resident deserves more. The Status Residency delivers an unparalleled lifestyle with premium facilities.</p>
+        <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+        <a href="#contact" class="btn-luxury btn-outline-luxury mt-2">
+          <i class="fas fa-eye"></i> Schedule a Tour
+        </a>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="row g-3">
+          <div class="col-6 col-sm-4">
+            <div class="glass-card amenity-card">
+              <div class="amenity-icon-wrap"><div class="amenity-icon-bg"></div><div class="amenity-icon"><i class="fas fa-dumbbell"></i></div></div>
+              <div class="amenity-name">Gymnasium</div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4">
+            <div class="glass-card amenity-card">
+              <div class="amenity-icon-wrap"><div class="amenity-icon-bg"></div><div class="amenity-icon"><i class="fas fa-circle-dot"></i></div></div>
+              <div class="amenity-name">Billiards</div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4">
+            <div class="glass-card amenity-card">
+              <div class="amenity-icon-wrap"><div class="amenity-icon-bg"></div><div class="amenity-icon"><i class="fas fa-shield-alt"></i></div></div>
+              <div class="amenity-name">24 Hrs Security</div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4">
+            <div class="glass-card amenity-card">
+              <div class="amenity-icon-wrap"><div class="amenity-icon-bg"></div><div class="amenity-icon"><i class="fas fa-bolt"></i></div></div>
+              <div class="amenity-name">Power Backup</div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4">
+            <div class="glass-card amenity-card">
+              <div class="amenity-icon-wrap"><div class="amenity-icon-bg"></div><div class="amenity-icon"><i class="fas fa-tint"></i></div></div>
+              <div class="amenity-name">24 Hrs Water</div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4">
+            <div class="glass-card amenity-card">
+              <div class="amenity-icon-wrap"><div class="amenity-icon-bg"></div><div class="amenity-icon"><i class="fas fa-couch"></i></div></div>
+              <div class="amenity-name">Fully Furnished</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROPERTIES
+     ============================================================ -->
+<section id="properties">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-tag" style="padding-left:0;display:inline-block;">Our Collection</div>
+      <div class="section-title mt-2">Featured <strong>Properties</strong></div>
+      <p class="section-desc mx-auto">Handpicked luxury SOHO units designed for modern professionals.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card property-card">
+          <div class="property-img-wrap">
+            <div class="property-img-placeholder"><i class="fas fa-building"></i></div>
+            <span class="property-badge">Available</span>
+          </div>
+          <div class="property-body">
+            <div class="property-title">The Azure Suite</div>
+            <div class="property-location"><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Tower A, Greater Mohali</div>
+            <div class="property-specs">
+              <div class="prop-spec"><i class="fas fa-vector-square"></i> 550 sq.ft</div>
+              <div class="prop-spec"><i class="fas fa-bed"></i> 1 BHK</div>
+              <div class="prop-spec"><i class="fas fa-bath"></i> 1 Bath</div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="property-price">₹34 Lac <span>onwards</span></div>
+              <a href="#contact" class="btn-luxury btn-outline-luxury" style="padding:0.5rem 1rem;font-size:0.72rem;">Enquire</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass-card property-card">
+          <div class="property-img-wrap">
+            <div class="property-img-placeholder"><i class="fas fa-city"></i></div>
+            <span class="property-badge">Featured</span>
+          </div>
+          <div class="property-body">
+            <div class="property-title">The Sapphire Loft</div>
+            <div class="property-location"><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Tower B, Greater Mohali</div>
+            <div class="property-specs">
+              <div class="prop-spec"><i class="fas fa-vector-square"></i> 620 sq.ft</div>
+              <div class="prop-spec"><i class="fas fa-bed"></i> 1 BHK</div>
+              <div class="prop-spec"><i class="fas fa-bath"></i> 1 Bath</div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="property-price">₹38 Lac <span>onwards</span></div>
+              <a href="#contact" class="btn-luxury btn-primary-luxury" style="padding:0.5rem 1rem;font-size:0.72rem;">Enquire</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="glass-card property-card">
+          <div class="property-img-wrap">
+            <div class="property-img-placeholder"><i class="fas fa-home"></i></div>
+            <span class="property-badge">Coming Soon</span>
+          </div>
+          <div class="property-body">
+            <div class="property-title">The Pearl Studio</div>
+            <div class="property-location"><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Tower C, Greater Mohali</div>
+            <div class="property-specs">
+              <div class="prop-spec"><i class="fas fa-vector-square"></i> 500 sq.ft</div>
+              <div class="prop-spec"><i class="fas fa-bed"></i> 1 BHK</div>
+              <div class="prop-spec"><i class="fas fa-bath"></i> 1 Bath</div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="property-price">₹32 Lac <span>onwards</span></div>
+              <a href="#contact" class="btn-luxury btn-outline-luxury" style="padding:0.5rem 1rem;font-size:0.72rem;">Enquire</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4" data-aos="fade-up">
+      <a href="#contact" class="btn-luxury btn-gold">
+        <i class="fas fa-th-list"></i> View All Units
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VIDEO SECTION
+     ============================================================ -->
+<section id="video-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="section-tag">Virtual Tour</div>
+        <div class="section-title mt-2">Experience <strong>The Residency</strong></div>
+        <p class="section-desc">Take a virtual tour through our luxury apartments and world-class amenities. See why hundreds of families chose The Status Residency.</p>
+        <div class="mt-3 d-flex flex-column gap-2">
+          <div style="display:flex;align-items:center;gap:0.8rem;font-size:0.85rem;color:var(--text-secondary)">
+            <i class="fas fa-check-circle" style="color:var(--accent2)"></i> 3D walkthrough of all unit types
+          </div>
+          <div style="display:flex;align-items:center;gap:0.8rem;font-size:0.85rem;color:var(--text-secondary)">
+            <i class="fas fa-check-circle" style="color:var(--accent2)"></i> Amenities showcase
+          </div>
+          <div style="display:flex;align-items:center;gap:0.8rem;font-size:0.85rem;color:var(--text-secondary)">
+            <i class="fas fa-check-circle" style="color:var(--accent2)"></i> Location &amp; neighbourhood overview
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="video-container">
+          <div style="text-align:center;z-index:2;position:relative">
+            <div class="video-play-btn mx-auto" onclick="alert('Video tour coming soon! Contact us for a live site visit.')">
+              <i class="fas fa-play" style="margin-left:4px"></i>
+            </div>
+            <div style="margin-top:1.5rem;color:var(--text-muted);font-size:0.82rem;letter-spacing:0.1em">
+              CLICK TO PLAY VIRTUAL TOUR
+            </div>
+          </div>
+          <!-- Decorative background -->
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(0,212,255,0.05) 0%, transparent 70%);z-index:1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALLERY
+     ============================================================ -->
+<section id="gallery">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-tag" style="padding-left:0;display:inline-block;">Visual Journey</div>
+      <div class="section-title mt-2">The Status <strong>Gallery</strong></div>
+      <p class="section-desc mx-auto">A glimpse into the world of luxury living at The Status Residency.</p>
+    </div>
+    <div class="gallery-grid" data-aos="fade-up" data-aos-delay="100">
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <i class="fas fa-landmark"></i>
+          <span>Grand Lobby</span>
+        </div>
+        <div class="gallery-overlay"><span>Grand Entrance Lobby</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <i class="fas fa-dumbbell"></i>
+          <span>Gymnasium</span>
+        </div>
+        <div class="gallery-overlay"><span>State-of-Art Gymnasium</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <i class="fas fa-bed"></i>
+          <span>Master Bedroom</span>
+        </div>
+        <div class="gallery-overlay"><span>Premium Master Suite</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <i class="fas fa-utensils"></i>
+          <span>Kitchen</span>
+        </div>
+        <div class="gallery-overlay"><span>Modular Kitchen</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <i class="fas fa-city"></i>
+          <span>Exterior View</span>
+        </div>
+        <div class="gallery-overlay"><span>Tower Exterior</span></div>
+      </div>
+    </div>
+    <div class="text-center mt-4" data-aos="fade-up">
+      <button class="btn-luxury btn-outline-luxury" onclick="showToast('Full gallery available during site visit. Call us to schedule!')">
+        <i class="fas fa-images"></i> View Full Gallery
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING
+     ============================================================ -->
+<section id="pricing">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-tag" style="padding-left:0;display:inline-block;">Transparent</div>
+      <div class="section-title mt-2">Pricing <strong>Plans</strong></div>
+      <p class="section-desc mx-auto">Flexible options designed to match your lifestyle and investment goals.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card pricing-card">
+          <div class="pricing-plan">Studio SOHO</div>
+          <div class="pricing-price"><span class="currency">₹</span>32 <span class="period">Lac onwards</span></div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem">500 sq. ft. | Tower A</p>
+          <div class="pricing-features">
+            <div class="pricing-feature"><i class="fas fa-check"></i> 1 BHK Fully Furnished</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> 24 Hrs Security</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Power &amp; Water Backup</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Gymnasium Access</div>
+            <div class="pricing-feature na"><i class="fas fa-times"></i> Billiards Room</div>
+            <div class="pricing-feature na"><i class="fas fa-times"></i> Private Terrace</div>
+          </div>
+          <a href="#contact" class="btn-luxury btn-outline-luxury w-100 d-flex justify-content-center">Book Now</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass-card pricing-card featured" style="position:relative">
+          <div class="pricing-crown">MOST POPULAR</div>
+          <div class="pricing-plan">Premium SOHO</div>
+          <div class="pricing-price"><span class="currency">₹</span>38 <span class="period">Lac onwards</span></div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem">620 sq. ft. | Tower B</p>
+          <div class="pricing-features">
+            <div class="pricing-feature"><i class="fas fa-check"></i> 1 BHK Fully Furnished</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> 24 Hrs Security</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Power &amp; Water Backup</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Gymnasium Access</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Billiards Room</div>
+            <div class="pricing-feature na"><i class="fas fa-times"></i> Private Terrace</div>
+          </div>
+          <a href="#contact" class="btn-luxury btn-primary-luxury w-100 d-flex justify-content-center">Book Now</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="glass-card pricing-card">
+          <div class="pricing-plan">Penthouse SOHO</div>
+          <div class="pricing-price"><span class="currency">₹</span>55 <span class="period">Lac onwards</span></div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem">900+ sq. ft. | Tower C</p>
+          <div class="pricing-features">
+            <div class="pricing-feature"><i class="fas fa-check"></i> 1 BHK Fully Furnished</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> 24 Hrs Security</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Power &amp; Water Backup</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Gymnasium Access</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Billiards Room</div>
+            <div class="pricing-feature"><i class="fas fa-check"></i> Private Terrace</div>
+          </div>
+          <a href="#contact" class="btn-luxury btn-gold w-100 d-flex justify-content-center">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-tag" style="padding-left:0;display:inline-block;">Happy Residents</div>
+      <div class="section-title mt-2">What Our <strong>Residents Say</strong></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">The Status Residency exceeded every expectation. The quality, the amenities, and the team made the entire experience seamless and luxurious.</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">RK</div>
+            <div>
+              <div class="testimonial-name">Rahul Kumar</div>
+              <div class="testimonial-role">Software Engineer, Chandigarh</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass-card testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">Best investment I made. Fully furnished, premium location, and the Jai Maa Company team is incredibly professional and transparent.</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">PS</div>
+            <div>
+              <div class="testimonial-name">Priya Sharma</div>
+              <div class="testimonial-role">Entrepreneur, Mohali</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="glass-card testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">My SOHO flat is my sanctuary. 24-hour power, gym access, billiards – it feels like living in a 5-star hotel every single day!</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AG</div>
+            <div>
+              <div class="testimonial-name">Amit Gupta</div>
+              <div class="testimonial-role">Doctor, Panchkula</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FLOOR PLANS
+     ============================================================ -->
+<section id="floor-plans">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-tag" style="padding-left:0;display:inline-block;">Architecture</div>
+      <div class="section-title mt-2">Floor <strong>Plans</strong></div>
+      <p class="section-desc mx-auto">Intelligently designed spaces that maximise comfort and utility.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card floor-plan-card">
+          <div class="floor-plan-visual">
+            <!-- SVG Floor Plan Illustration -->
+            <svg viewBox="0 0 200 160" class="floor-plan-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="10" width="180" height="140" rx="2" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
+              <rect x="10" y="10" width="100" height="80" stroke="var(--accent)" stroke-width="1" fill="rgba(0,212,255,0.04)"/>
+              <rect x="110" y="10" width="80" height="80" stroke="var(--accent)" stroke-width="1" fill="rgba(10,240,192,0.04)"/>
+              <rect x="10" y="90" width="60" height="60" stroke="var(--accent)" stroke-width="1" fill="rgba(0,212,255,0.04)"/>
+              <rect x="70" y="90" width="120" height="60" stroke="var(--accent)" stroke-width="1" fill="rgba(10,240,192,0.04)"/>
+              <text x="55" y="55" fill="var(--text-muted)" font-size="9" text-anchor="middle" font-family="DM Sans">Living Room</text>
+              <text x="150" y="52" fill="var(--text-muted)" font-size="9" text-anchor="middle" font-family="DM Sans">Bedroom</text>
+              <text x="38" y="122" fill="var(--text-muted)" font-size="8" text-anchor="middle" font-family="DM Sans">Bath</text>
+              <text x="128" y="122" fill="var(--text-muted)" font-size="9" text-anchor="middle" font-family="DM Sans">Kitchen+Dining</text>
+            </svg>
+          </div>
+          <div class="section-title" style="font-size:1.2rem">Studio SOHO</div>
+          <p style="font-size:0.82rem;color:var(--text-secondary);margin:0.5rem 0">500 sq. ft. | 1 BHK</p>
+          <a href="#contact" class="btn-luxury btn-outline-luxury mt-2" style="font-size:0.75rem">
+            <i class="fas fa-download"></i> Download Brochure
+          </a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass-card floor-plan-card">
+          <div class="floor-plan-visual">
+            <svg viewBox="0 0 200 160" class="floor-plan-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="10" width="180" height="140" rx="2" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
+              <rect x="10" y="10" width="110" height="90" stroke="var(--accent)" stroke-width="1" fill="rgba(0,212,255,0.04)"/>
+              <rect x="120" y="10" width="70" height="90" stroke="var(--accent)" stroke-width="1" fill="rgba(10,240,192,0.04)"/>
+              <rect x="10" y="100" width="80" height="50" stroke="var(--accent)" stroke-width="1" fill="rgba(0,212,255,0.04)"/>
+              <rect x="90" y="100" width="100" height="50" stroke="var(--accent)" stroke-width="1" fill="rgba(123,95,255,0.04)"/>
+              <text x="60" y="58" fill="var(--text-muted)" font-size="9" text-anchor="middle" font-family="DM Sans">Living Room</text>
+              <text x="155" y="55" fill="var(--text-muted)" font-size="9" text-anchor="middle" font-family="DM Sans">Bedroom</text>
+              <text x="45" y="127" fill="var(--text-muted)" font-size="8" text-anchor="middle" font-family="DM Sans">Bath</text>
+              <text x="138" y="127" fill="var(--text-muted)" font-size="9" text-anchor="middle" font-family="DM Sans">Kitchen</text>
+            </svg>
+          </div>
+          <div class="section-title" style="font-size:1.2rem">Premium SOHO</div>
+          <p style="font-size:0.82rem;color:var(--text-secondary);margin:0.5rem 0">620 sq. ft. | 1 BHK</p>
+          <a href="#contact" class="btn-luxury btn-primary-luxury mt-2" style="font-size:0.75rem">
+            <i class="fas fa-download"></i> Download Brochure
+          </a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="glass-card floor-plan-card">
+          <div class="floor-plan-visual">
+            <svg viewBox="0 0 200 160" class="floor-plan-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="5" width="190" height="150" rx="2" stroke="var(--gold)" stroke-width="1.5" fill="none"/>
+              <rect x="5" y="5" width="120" height="100" stroke="var(--gold)" stroke-width="1" fill="rgba(201,168,76,0.05)"/>
+              <rect x="125" y="5" width="70" height="100" stroke="var(--gold)" stroke-width="1" fill="rgba(201,168,76,0.04)"/>
+              <rect x="5" y="105" width="90" height="50" stroke="var(--gold)" stroke-width="1" fill="rgba(201,168,76,0.04)"/>
+              <rect x="95" y="105" width="100" height="50" stroke="var(--gold)" stroke-width="1" fill="rgba(201,168,76,0.04)"/>
+              <text x="62" y="58" fill="var(--text-muted)" font-size="9" text-anchor="middle" font-family="DM Sans">Living + Dining</text>
+              <text x="160" y="58" fill="var(--text-muted)" font-size="9" text-anchor="middle" font-family="DM Sans">Bedroom</text>
+              <text x="48" y="130" fill="var(--text-muted)" font-size="8" text-anchor="middle" font-family="DM Sans">Bath + WC</text>
+              <text x="143" y="130" fill="var(--text-muted)" font-size="9" text-anchor="middle" font-family="DM Sans">Kitchen+Terrace</text>
+            </svg>
+          </div>
+          <div class="section-title" style="font-size:1.2rem">Penthouse SOHO</div>
+          <p style="font-size:0.82rem;color:var(--text-secondary);margin:0.5rem 0">900+ sq. ft. | 1 BHK + Terrace</p>
+          <a href="#contact" class="btn-luxury btn-gold mt-2" style="font-size:0.75rem">
+            <i class="fas fa-download"></i> Download Brochure
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BLOGS
+     ============================================================ -->
+<section id="blogs">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-tag" style="padding-left:0;display:inline-block;">Insights</div>
+      <div class="section-title mt-2">Latest <strong>Updates</strong></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card blog-card">
+          <div class="blog-img-wrap">
+            <div class="blog-img-icon"><i class="fas fa-newspaper"></i></div>
+            <span class="blog-category">Market Trends</span>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta"><span><i class="far fa-calendar"></i> May 2025</span><span><i class="far fa-clock"></i> 5 min read</span></div>
+            <div class="blog-title">Why Greater Mohali is the Next Real Estate Hotspot</div>
+            <p class="blog-excerpt">Explore why smart investors are flocking to Greater Mohali for high-yield, premium properties with future growth potential.</p>
+            <a href="#" class="btn-luxury btn-outline-luxury mt-2" style="font-size:0.72rem;padding:0.5rem 1rem" onclick="showToast('Full blog coming soon!');return false;">Read More →</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass-card blog-card">
+          <div class="blog-img-wrap">
+            <div class="blog-img-icon"><i class="fas fa-home"></i></div>
+            <span class="blog-category">Interior Design</span>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta"><span><i class="far fa-calendar"></i> Apr 2025</span><span><i class="far fa-clock"></i> 4 min read</span></div>
+            <div class="blog-title">The Art of SOHO Living: Maximising Small Spaces</div>
+            <p class="blog-excerpt">Discover how The Status Residency's SOHO design philosophy creates spacious, functional living environments.</p>
+            <a href="#" class="btn-luxury btn-outline-luxury mt-2" style="font-size:0.72rem;padding:0.5rem 1rem" onclick="showToast('Full blog coming soon!');return false;">Read More →</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="glass-card blog-card">
+          <div class="blog-img-wrap">
+            <div class="blog-img-icon"><i class="fas fa-chart-line"></i></div>
+            <span class="blog-category">Investment Guide</span>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta"><span><i class="far fa-calendar"></i> Mar 2025</span><span><i class="far fa-clock"></i> 6 min read</span></div>
+            <div class="blog-title">Home Loan Eligibility: Everything You Need to Know</div>
+            <p class="blog-excerpt">A comprehensive guide to understanding home loan eligibility, documentation, and easy approval for your dream flat.</p>
+            <a href="#" class="btn-luxury btn-outline-luxury mt-2" style="font-size:0.72rem;padding:0.5rem 1rem" onclick="showToast('Full blog coming soon!');return false;">Read More →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section id="faq">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-4" data-aos="fade-right">
+        <div class="section-tag">Got Questions?</div>
+        <div class="section-title mt-2">Frequently <strong>Asked</strong></div>
+        <p class="section-desc mt-2">Can't find your answer? Reach us directly:</p>
+        <a href="tel:+917087140005" class="btn-luxury btn-primary-luxury mt-3 d-inline-flex">
+          <i class="fas fa-phone-alt"></i> 70871-40005
+        </a>
+      </div>
+      <div class="col-lg-8" data-aos="fade-left">
+        <div class="faq-item active">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            What is SOHO, and what makes it different?
+            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">SOHO stands for Small Office/Home Office. These are intelligently designed compact luxury flats that combine a home and workspace in one elegant unit — perfect for professionals, entrepreneurs, and modern couples.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            Are the flats fully furnished?
+            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">Yes! All units at The Status Residency are fully furnished with premium Italian furniture, branded kitchen appliances, modular wardrobe, LED lighting, and branded bathroom fittings. Move in with just your suitcase.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            What is the starting price for a flat?
+            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">Our SOHO 1 BHK flats start from ₹32 Lac onwards depending on the tower, floor, and unit configuration. We offer flexible payment plans and home loan assistance.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            Is home loan available?
+            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">Absolutely. We have tie-ups with leading banks and NBFCs including SBI, HDFC, ICICI, and others for seamless home loan processing at competitive interest rates.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            What security features are available?
+            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">The Status Residency features 24-hour professional security guards, multi-layer CCTV surveillance across all common areas, smart video door phones, and secure boom-barrier entry.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            How do I book a site visit?
+            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">Simply fill out the booking form below, call us at 70871-40005 or 82197-26044, or WhatsApp us. Our team will arrange a personalised site visit at your convenience.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT / BOOK VISIT
+     ============================================================ -->
+<section id="contact">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-tag" style="padding-left:0;display:inline-block;">Get In Touch</div>
+      <div class="section-title mt-2">Book Your <strong>Site Visit</strong></div>
+      <p class="section-desc mx-auto">Take the first step towards your dream home. Our team will reach you within 2 hours.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-4" data-aos="fade-right">
+        <div class="glass-card contact-info-card">
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <div class="contact-info-label">Call Us</div>
+              <div class="contact-info-value">
+                <a href="tel:+917087140005">70871-40005</a><br>
+                <a href="tel:+918219726044">82197-26044</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <div class="contact-info-label">WhatsApp</div>
+              <div class="contact-info-value">
+                <a href="https://wa.me/917087140005" target="_blank">Chat with us</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="contact-info-label">Location</div>
+              <div class="contact-info-value">Greater Mohali, Punjab, India</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <div class="contact-info-label">Visit Hours</div>
+              <div class="contact-info-value">Mon–Sun: 9:00 AM – 7:00 PM</div>
+            </div>
+          </div>
+          <!-- Company Logo Section -->
+          <div class="mt-3 p-3" style="background:var(--bg-glass);border:1px solid var(--border-color);border-radius:12px;text-align:center">
+            <div style="font-family:var(--font-display);font-size:1rem;color:var(--text-muted);letter-spacing:0.15em">DEVELOPED BY</div>
+            <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--gold);margin-top:0.3rem">JAI MAA COMPANY</div>
+            <div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:0.2em">BUILD YOUR DREAMS</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="glass-card" style="padding:2.5rem">
+          <div id="form-alert-success" class="alert-luxury success"><i class="fas fa-check-circle me-2"></i>Your booking request has been submitted! We'll contact you within 2 hours.</div>
+          <div id="form-alert-error" class="alert-luxury error"><i class="fas fa-times-circle me-2"></i>Please fill in all required fields correctly.</div>
+          <form id="bookingForm" action="index.php?page=inquiry" method="post" novalidate>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label-luxury">Full Name *</label>
+                <input type="text" class="form-control-luxury" id="fname" name="name" placeholder="Your full name" required>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-luxury">Phone Number *</label>
+                <input type="tel" class="form-control-luxury" id="fphone" name="phone" placeholder="+91 XXXXX XXXXX" required>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-luxury">Email Address</label>
+                <input type="email" class="form-control-luxury" id="femail" name="email" placeholder="your@email.com">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-luxury">Preferred Visit Date *</label>
+                <input type="date" class="form-control-luxury" id="fdate" name="visit_date" required>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-luxury">Unit Type</label>
+                <select class="form-control-luxury" id="funit" name="unit_type">
+                  <option value="">Select Unit Type</option>
+                  <option>Studio SOHO (500 sq.ft)</option>
+                  <option>Premium SOHO (620 sq.ft)</option>
+                  <option>Penthouse SOHO (900+ sq.ft)</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-luxury">Budget Range</label>
+                <select class="form-control-luxury" id="fbudget" name="budget">
+                  <option value="">Select Budget</option>
+                  <option>₹32–38 Lac</option>
+                  <option>₹38–50 Lac</option>
+                  <option>₹50+ Lac</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label-luxury">Message</label>
+                <textarea class="form-control-luxury" id="fmessage" name="message" rows="3" placeholder="Any specific requirements or questions..."></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-luxury btn-primary-luxury w-100 d-flex justify-content-center gap-2">
+                  <i class="fas fa-calendar-check"></i>
+                  Submit Booking Request
+                </button>
+              </div>
+            </div>
+          </form>
+          <div class="d-flex gap-3 mt-3">
+            <a href="tel:+917087140005" class="btn-luxury btn-outline-luxury flex-1 d-flex justify-content-center gap-2" style="flex:1">
+              <i class="fas fa-phone-alt"></i> 70871-40005
+            </a>
+            <a href="https://wa.me/917087140005" class="btn-luxury btn-whatsapp flex-1 d-flex justify-content-center gap-2" style="flex:1" target="_blank">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MAP SECTION
+     ============================================================ -->
+<section id="map-section">
+  <div class="container">
+    <div class="text-center mb-4" data-aos="fade-up">
+      <div class="section-tag" style="padding-left:0;display:inline-block;">Find Us</div>
+      <div class="section-title mt-2">Our <strong>Location</strong></div>
+    </div>
+    <div class="map-container" data-aos="fade-up" data-aos-delay="100">
+      <!-- Google Maps Embed placeholder – replace src with actual embed URL -->
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem">
+        <i class="fas fa-map-marked-alt" style="font-size:3rem;color:var(--accent)"></i>
+        <div style="font-family:var(--font-display);font-size:1.2rem;color:var(--text-primary)">The Status Residency</div>
+        <div style="font-size:0.85rem;color:var(--text-muted)">Greater Mohali, Punjab, India</div>
+        <a href="https://maps.google.com/?q=Greater+Mohali+Punjab" target="_blank" class="btn-luxury btn-outline-luxury" style="font-size:0.78rem">
+          <i class="fas fa-directions"></i> Get Directions
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand">THE <span style="color:var(--accent)">STATUS</span></div>
+        <p class="footer-desc">Luxurious SOHO 1 BHK Flats in Greater Mohali. Crafted for those who believe that where you live defines how you live.</p>
+        <div style="font-size:0.75rem;color:var(--text-muted);letter-spacing:0.1em;margin-bottom:0.5rem">DEVELOPED BY JAI MAA COMPANY</div>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/917087140005" class="social-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6">
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#properties">Properties</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-heading">Property Types</div>
+        <ul class="footer-links">
+          <li><a href="#pricing">Studio SOHO – 500 sq.ft</a></li>
+          <li><a href="#pricing">Premium SOHO – 620 sq.ft</a></li>
+          <li><a href="#pricing">Penthouse SOHO – 900+ sq.ft</a></li>
+          <li><a href="#floor-plans">Floor Plans</a></li>
+          <li><a href="#contact">Book Site Visit</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-heading">Contact</div>
+        <div style="font-size:0.85rem;color:var(--text-muted);line-height:2">
+          <div><i class="fas fa-map-marker-alt me-2" style="color:var(--accent)"></i>Greater Mohali, Punjab</div>
+          <div><i class="fas fa-phone me-2" style="color:var(--accent)"></i><a href="tel:+917087140005" style="color:var(--text-muted);text-decoration:none">70871-40005</a></div>
+          <div><i class="fas fa-phone me-2" style="color:var(--accent)"></i><a href="tel:+918219726044" style="color:var(--text-muted);text-decoration:none">82197-26044</a></div>
+          <div><i class="fab fa-whatsapp me-2" style="color:#25d366"></i><a href="https://wa.me/917087140005" style="color:var(--text-muted);text-decoration:none" target="_blank">WhatsApp Us</a></div>
+        </div>
+        <a href="#contact" class="btn-luxury btn-primary-luxury mt-3 d-inline-flex" style="font-size:0.75rem;padding:0.6rem 1.2rem">
+          Book Now
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-text">
+        © 2025 <a href="#">The Status Residency</a> · Developed by <a href="#">Jai Maa Company</a>. All rights reserved.
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<div class="whatsapp-float">
+  <a href="https://wa.me/917087140005" target="_blank" title="WhatsApp Us">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+<!-- Back to Top -->
+<a href="#home" class="back-to-top" id="backToTop">
+  <i class="fas fa-chevron-up"></i>
+</a>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  document.documentElement.classList.add('js-ready');
+
+  // Page Loader
+  setTimeout(() => {
+    const loader = document.getElementById('page-loader');
+    if (!loader) return;
+    loader.style.opacity = '0';
+    setTimeout(() => loader.style.display = 'none', 350);
+  }, 1000);
+
+  // AOS
+  if (window.AOS) {
+    AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 80 });
+  }
+
+  // Theme: auto-detect system preference
+  const savedTheme = getStoredTheme();
+  if (savedTheme) {
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+
+  // Init all modules
+  initCursor();
+  initParticles();
+  initScrollProgress();
+  initNavbar();
+  initThemeToggle();
+  initRippleButtons();
+  initForm();
+  initBackToTop();
+});
+
+function getStoredTheme() {
+  try {
+    return localStorage.getItem('statusTheme');
+  } catch (error) {
+    return null;
+  }
+}
+
+function setStoredTheme(theme) {
+  try {
+    localStorage.setItem('statusTheme', theme);
+  } catch (error) {
+    return false;
+  }
+  return true;
+}
+
+function rafThrottle(callback) {
+  let ticking = false;
+  return function throttled() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      callback();
+      ticking = false;
+    });
+  };
+}
+
+// ============================================================
+// CUSTOM CURSOR
+// ============================================================
+function initCursor() {
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  if (!cursor || !ring || window.matchMedia('(pointer: coarse)').matches) return;
+  let mx = -100, my = -100, rx = -100, ry = -100;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  }, { passive: true });
+
+  setInterval(() => {
+    rx += (mx - rx) * 0.15;
+    ry += (my - ry) * 0.15;
+    ring.style.left = rx - 20 + 'px';
+    ring.style.top = ry - 20 + 'px';
+  }, 16);
+
+  document.querySelectorAll('a,button,.btn-luxury,.glass-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2)';
+      ring.style.width = '60px';
+      ring.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      ring.style.width = '40px';
+      ring.style.height = '40px';
+    });
+  });
+}
+
+// ============================================================
+// FLOATING PARTICLES
+// ============================================================
+function initParticles() {
+  const container = document.getElementById('particles');
+  if (!container) return;
+  const count = window.innerWidth < 768 ? 15 : 35;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 1;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random() * 100}%;
+      animation-duration:${Math.random() * 15 + 10}s;
+      animation-delay:${Math.random() * 10}s;
+    `;
+    container.appendChild(p);
+  }
+}
+
+// ============================================================
+// SCROLL PROGRESS
+// ============================================================
+function initScrollProgress() {
+  const bar = document.getElementById('scroll-progress');
+  if (!bar) return;
+  const update = rafThrottle(() => {
+    const scrolled = window.scrollY;
+    const total = Math.max(1, document.body.scrollHeight - window.innerHeight);
+    bar.style.width = (scrolled / total * 100) + '%';
+  });
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+}
+
+// ============================================================
+// NAVBAR
+// ============================================================
+function initNavbar() {
+  const nav = document.getElementById('mainNav');
+  const links = document.querySelectorAll('.nav-link');
+  const collapse = document.getElementById('navMenu');
+  if (!nav) return;
+
+  const updateNav = rafThrottle(() => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  });
+  updateNav();
+  window.addEventListener('scroll', updateNav, { passive: true });
+
+  if (collapse) {
+    collapse.addEventListener('shown.bs.collapse', () => document.body.classList.add('nav-open'));
+    collapse.addEventListener('hidden.bs.collapse', () => document.body.classList.remove('nav-open'));
+  }
+
+  const toggler = document.querySelector('.navbar-toggler');
+  if (toggler && collapse) {
+    toggler.addEventListener('click', () => {
+      const wasOpen = collapse.classList.contains('show');
+      setTimeout(() => {
+        const changed = collapse.classList.contains('show') !== wasOpen;
+        if (changed) return;
+        collapse.classList.toggle('show', !wasOpen);
+        toggler.setAttribute('aria-expanded', String(!wasOpen));
+        document.body.classList.toggle('nav-open', !wasOpen);
+      }, 80);
+    });
+  }
+
+  // Active link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const updateActive = rafThrottle(() => {
+    const scrollY = window.scrollY;
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 120;
+      const height = sec.offsetHeight;
+      const id = sec.getAttribute('id');
+      if (scrollY >= top && scrollY < top + height) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav-link[href="#${id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  });
+  updateActive();
+  window.addEventListener('scroll', updateActive, { passive: true });
+}
+
+// ============================================================
+// THEME TOGGLE
+// ============================================================
+function initThemeToggle() {
+  const toggle = document.getElementById('themeToggle');
+  if (!toggle) return;
+  toggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    setStoredTheme(next);
+    showToast(next === 'dark' ? 'Night mode activated' : 'Day mode activated');
+  });
+}
+
+// ============================================================
+// RIPPLE BUTTONS
+// ============================================================
+function initRippleButtons() {
+  document.querySelectorAll('.btn-luxury').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const r = document.createElement('span');
+      r.className = 'ripple';
+      const size = Math.max(rect.width, rect.height);
+      r.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${e.clientX - rect.left - size/2}px;
+        top:${e.clientY - rect.top - size/2}px;
+      `;
+      this.appendChild(r);
+      setTimeout(() => r.remove(), 600);
+    });
+  });
+}
+
+// ============================================================
+// FAQ TOGGLE
+// ============================================================
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  if (!item) return;
+  const isActive = item.classList.contains('active');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+  if (!isActive) item.classList.add('active');
+}
+
+// ============================================================
+// BOOKING FORM
+// ============================================================
+function initForm() {
+  const form = document.getElementById('bookingForm');
+  if (!form) return;
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    const date = document.getElementById('fdate').value;
+
+    if (!name || !phone || !date) {
+      const err = document.getElementById('form-alert-error');
+      if (!err) return;
+      err.textContent = 'Please fill in all required fields correctly.';
+      err.style.display = 'block';
+      setTimeout(() => err.style.display = 'none', 4000);
+      return;
+    }
+
+    const btn = form.querySelector('button[type="submit"]');
+    const original = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+    btn.disabled = true;
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.success === false) {
+        throw new Error(data.error || (data.errors ? data.errors.join(' ') : 'Submission failed.'));
+      }
+      btn.innerHTML = original;
+      btn.disabled = false;
+      const suc = document.getElementById('form-alert-success');
+      if (suc) suc.style.display = 'block';
+      form.reset();
+      showToast(data.message || 'Booking request submitted. We will call you soon.');
+      if (suc) setTimeout(() => suc.style.display = 'none', 6000);
+    } catch (error) {
+      btn.innerHTML = original;
+      btn.disabled = false;
+      const err = document.getElementById('form-alert-error');
+      if (!err) return;
+      err.textContent = error.message || 'Please fill in all required fields correctly.';
+      err.style.display = 'block';
+      setTimeout(() => err.style.display = 'none', 5000);
+    }
+  });
+}
+
+// ============================================================
+// BACK TO TOP
+// ============================================================
+function initBackToTop() {
+  const btn = document.getElementById('backToTop');
+  if (!btn) return;
+  const update = rafThrottle(() => {
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+}
+
+// ============================================================
+// TOAST NOTIFICATION
+// ============================================================
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  const toastMsg = document.getElementById('toast-msg');
+  if (toastMsg) toastMsg.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+// ============================================================
+// SMOOTH SCROLL for all anchor links
+// ============================================================
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Close mobile menu
+      const collapse = document.getElementById('navMenu');
+      if (collapse && collapse.classList.contains('show') && window.bootstrap) {
+        const bsCollapse = bootstrap.Collapse.getInstance(collapse) || new bootstrap.Collapse(collapse, { toggle: false });
+        if (bsCollapse) bsCollapse.hide();
+        document.body.classList.remove('nav-open');
+      }
+    }
+  });
+});
+</script>
+
+<!-- PWA Manifest Link (add manifest.json separately) -->
+<!-- <link rel="manifest" href="/manifest.json"> -->
+
+</body>
+</html>
